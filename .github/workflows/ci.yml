@@ -1,0 +1,44 @@
+name: Conformance Suite Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify deterministic vector generation and manifest integrity
+        run: |
+          python3 scripts/generate.py
+          git diff --exit-code manifest.json vectors/
+      - name: Syntax-check all Python harness scripts and verify mutators/shrinker/EMI transforms
+        run: |
+          python3 -m py_compile generator/*.py scripts/*.py
+          python3 - <<'PY'
+          import json, pathlib, random, sys
+          sys.path.insert(0, "scripts")
+          from fuzz_differential import mutate_export
+          from metamorphic import TRANSFORMS, _parse, _dump
+          from shrinker import gc_unused_records, _parse_records
+
+          m = json.load(open("manifest.json"))
+          assert m["total"] >= 50, f"expected >= 50 vectors, got {m['total']}"
+          sample = pathlib.Path("vectors/03-conversion-opacity/beta_zeta_basic_ok.ndjson").read_text()
+          rng = random.Random(42)
+          for _ in range(20):
+              mut, tags = mutate_export(sample, rng)
+              assert tags and len(mut) > 0
+          objs = _parse(sample)
+          for name, fn in TRANSFORMS:
+              out = fn(objs)
+              assert len(_dump(out)) > 0, name
+          gced = gc_unused_records(_parse_records(sample))
+          assert len(gced) > 0
+          print(f"Integrity OK: {m['total']} vectors, {len(TRANSFORMS)} EMI transforms, mutators & shrinker verified.")
+          PY
