@@ -1,4 +1,4 @@
-"""Unified registry of all 16 Lean 4 Kernel Conformance & Adversarial Audit categories."""
+"""Unified registry of all 18 Lean 4 Kernel Conformance & Adversarial Audit categories."""
 
 from __future__ import annotations
 
@@ -17,6 +17,10 @@ from .suites_adversarial import (
     cat_14_binder_scope_infer_paths,
     cat_15_fastpath_opt_traps,
     cat_16_sentinels_names_boundaries,
+)
+from .suites_arena_killers import (
+    cat_17_recursor_and_inductive_forgery,
+    cat_18_bad_prelude_and_literals,
 )
 from .suites_core import (
     TestCase,
@@ -48,6 +52,8 @@ def all_test_cases() -> List[TestCase]:
         cat_14_binder_scope_infer_paths,
         cat_15_fastpath_opt_traps,
         cat_16_sentinels_names_boundaries,
+        cat_17_recursor_and_inductive_forgery,
+        cat_18_bad_prelude_and_literals,
     ):
         cases.extend(fn())
     seen: set[str] = set()

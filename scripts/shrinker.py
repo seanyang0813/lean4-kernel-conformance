@@ -20,7 +20,7 @@ import json
 import os
 import pathlib
 import tempfile
-from typing import Callable, Dict, Iterable, List, Set, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 
 DECL_KEYS = ("axiom", "def", "thm", "opaque", "quot", "inductive")
@@ -186,6 +186,10 @@ def gc_unused_records(records: List[Tuple[str, dict]]) -> List[Tuple[str, dict]]
             pre = nobj["str"]["pre"]
             need_n.add(pre)
             work_n.append(pre)
+        elif "i" in nobj and isinstance(nobj["i"], dict) and "pre" in nobj["i"]:
+            pre = nobj["i"]["pre"]
+            need_n.add(pre)
+            work_n.append(pre)
         elif "num" in nobj:
             pre = nobj["num"]["pre"]
             need_n.add(pre)
@@ -221,10 +225,17 @@ def _direct_expr_children(eobj: dict) -> Iterable[int]:
 
 
 def _test_records(
-    records: List[Tuple[str, dict]], predicate: Callable[[pathlib.Path], bool]
+    records: List[Tuple[str, dict]],
+    predicate: Callable[[pathlib.Path], bool],
+    scratch_dir: Optional[pathlib.Path] = None,
 ) -> bool:
     payload = "\n".join(r for r, _ in records) + "\n"
-    with tempfile.NamedTemporaryFile("w", suffix=".ndjson", delete=False, encoding="utf-8") as tf:
+    dir_arg = str(scratch_dir) if scratch_dir is not None else None
+    if scratch_dir is not None:
+        scratch_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        "w", suffix=".ndjson", delete=False, encoding="utf-8", dir=dir_arg
+    ) as tf:
         tf.write(payload)
         tmp = pathlib.Path(tf.name)
     try:
@@ -241,6 +252,7 @@ def shrink_ndjson(
     predicate: Callable[[pathlib.Path], bool],
     *,
     max_checks: int = 80,
+    scratch_dir: Optional[pathlib.Path] = None,
 ) -> Tuple[str, dict]:
     """Delta-shrink an NDJSON export while preserving `predicate(path) == True`."""
     records = _parse_records(text)
@@ -252,7 +264,7 @@ def shrink_ndjson(
         if checks >= max_checks:
             return False
         checks += 1
-        return _test_records(cand, predicate)
+        return _test_records(cand, predicate, scratch_dir=scratch_dir)
 
     # Identify declaration line indices
     decl_indices = [i for i, (_, obj) in enumerate(records) if _is_decl(obj)]

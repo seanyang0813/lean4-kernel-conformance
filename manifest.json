@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "export_format": "lean4export 3.1.0",
-  "total": 101,
-  "accept": 42,
-  "reject": 59,
+  "total": 123,
+  "accept": 44,
+  "reject": 79,
   "categories": {
     "01-export-integrity": {
       "accept": 1,
@@ -68,6 +68,14 @@
     "16-sentinels-names-boundaries": {
       "accept": 3,
       "reject": 3
+    },
+    "17-recursor-and-inductive-forgery": {
+      "accept": 0,
+      "reject": 12
+    },
+    "18-bad-prelude-and-literals": {
+      "accept": 2,
+      "reject": 8
     }
   },
   "tests": [
@@ -1500,6 +1508,387 @@
       "bytes": 6525,
       "lines": 117,
       "sha256_16": "e7672fb02eaf3a26"
+    },
+    {
+      "id": "rec_rule_proof_irrel_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/rec_rule_proof_irrel_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-2026-12/bugs/rec-rule-proof-irrel",
+      "spec_rule": "Exported recursor rule RHS must match the kernel-generated RHS structurally, not merely up to proof-irrelevance def_eq",
+      "description": "Forges PBox.rec rule RHS to `fun m minor h => minor True.intro` instead of `minor h`.",
+      "tags": [
+        "recursor",
+        "proof-irrel",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 8282,
+      "lines": 131,
+      "sha256_16": "589c41cdc7da2470"
+    },
+    {
+      "id": "rec_type_proof_irrel_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/rec_type_proof_irrel_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-2026-12/bugs/rec-type-proof-irrel",
+      "spec_rule": "Exported recursor type must match the kernel-generated type structurally, not merely up to proof-irrelevance def_eq",
+      "description": "Forges PBox.rec minor premise type to `\u2200 h : True, motive (PBox.mk True.intro)` instead of `motive (PBox.mk h)`.",
+      "tags": [
+        "recursor",
+        "proof-irrel",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 8249,
+      "lines": 130,
+      "sha256_16": "483c4370d0503228"
+    },
+    {
+      "id": "inductive_undeclared_universe_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/inductive_undeclared_universe_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-2026-12/other/inductive-undeclared-universe",
+      "spec_rule": "Inductive type declarations must validate that all universe parameters in their types are declared in levelParams",
+      "description": "Declares `inductive BadU : Sort u` with empty `levelParams: []`.",
+      "tags": [
+        "inductive",
+        "universe",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 1597,
+      "lines": 26,
+      "sha256_16": "23eb210fddd79abd"
+    },
+    {
+      "id": "inductive_split_all_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/inductive_split_all_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-2026-12/bugs/inductive-split-all",
+      "spec_rule": "An inductive block's `all` list must match the exact set of types declared in that block",
+      "description": "Declares SplitEven with `all: [SplitEven, SplitOdd]` while omitting SplitOdd from `types`.",
+      "tags": [
+        "inductive",
+        "mutual",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 1610,
+      "lines": 26,
+      "sha256_16": "9e1466b19b1cfdaf"
+    },
+    {
+      "id": "unit_rec_rule_forged_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/unit_rec_rule_forged_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-2026-12/bugs/unit-rec-rule",
+      "spec_rule": "Unit-like 0-field recursor rules must still be validated against the kernel-generated RHS",
+      "description": "Forges MyUnit.rec rule RHS to return `motive MyUnit.mk` instead of the minor premise.",
+      "tags": [
+        "recursor",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 1615,
+      "lines": 27,
+      "sha256_16": "263f408ebbebdcc8"
+    },
+    {
+      "id": "rec_motive_univ_collision_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/rec_motive_univ_collision_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/dup-univ-rec",
+      "spec_rule": "Recursor levelParams must not collide with or duplicate the inductive's universe parameters",
+      "description": "Declares PolyBox.{u} with PolyBox.rec.{u, u} colliding the motive universe with u.",
+      "tags": [
+        "recursor",
+        "universe",
+        "soundness"
+      ],
+      "bytes": 2332,
+      "lines": 39,
+      "sha256_16": "383b91771aa49ca9"
+    },
+    {
+      "id": "eta_indexed_one_ctor_with_fields_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/eta_indexed_one_ctor_with_fields_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/indexed-struct-eta",
+      "spec_rule": "Structure eta is forbidden on indexed inductive families with fields (in both 3.1.0 and 3.2.0)",
+      "description": "Declares indexed 1-ctor IdxBox : Nat -> Type | mk (n x : Nat) : IdxBox n and attempts struct-eta b =?= IdxBox.mk 0 b.1.",
+      "tags": [
+        "eta",
+        "indexed",
+        "soundness"
+      ],
+      "bytes": 8416,
+      "lines": 144,
+      "sha256_16": "f0ecebfc0fa73d53"
+    },
+    {
+      "id": "eta_struct_param_mismatch_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/eta_struct_param_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/eta-type-check",
+      "spec_rule": "Structure eta must verify that the non-constructor term's type is defeq to the constructor's type (including parameters)",
+      "description": "Attempts Eq (Single A) x (Single.mk B y.0) where x : Single A and y : Single B.",
+      "tags": [
+        "eta",
+        "soundness"
+      ],
+      "bytes": 8672,
+      "lines": 151,
+      "sha256_16": "a042cc6fb4f7ef61"
+    },
+    {
+      "id": "mutual_nonuniform_univ_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/mutual_nonuniform_univ_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/mutual-uniformity",
+      "spec_rule": "All inductive types in a mutual block must inhabit the same result universe level",
+      "description": "Declares mutual block [Mut1 : Type 0, Mut2 : Type 1].",
+      "tags": [
+        "inductive",
+        "mutual",
+        "universe",
+        "soundness"
+      ],
+      "bytes": 3493,
+      "lines": 52,
+      "sha256_16": "0a66d993f9349e79"
+    },
+    {
+      "id": "mutual_nonuniform_params_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/mutual_nonuniform_params_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/mutual-uniformity",
+      "spec_rule": "All inductive types in a mutual block must share identical parameter telescopes",
+      "description": "Declares mutual block [MP1 : Type -> Type, MP2 : Prop -> Type] with numParams = 1.",
+      "tags": [
+        "inductive",
+        "mutual",
+        "soundness"
+      ],
+      "bytes": 4360,
+      "lines": 68,
+      "sha256_16": "1918efb1cc0e7a76"
+    },
+    {
+      "id": "ctor_return_non_param_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/ctor_return_non_param_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/ctor-return-params",
+      "spec_rule": "A constructor's return type must apply the inductive to its exact parameter variables, not a concrete type like Nat",
+      "description": "Declares BadRet (a : Type) : Type | mk (x : a) : BadRet Nat.",
+      "tags": [
+        "inductive",
+        "constructor",
+        "soundness"
+      ],
+      "bytes": 7522,
+      "lines": 125,
+      "sha256_16": "e06e9fbbf5bf6364"
+    },
+    {
+      "id": "ctor_param_binder_mismatch_reject",
+      "category": "17-recursor-and-inductive-forgery",
+      "path": "vectors/17-recursor-and-inductive-forgery/ctor_param_binder_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/ctor-param-type",
+      "spec_rule": "A constructor's leading parameter binders must match the inductive type's parameter types",
+      "description": "Declares BadCtorParam (a : Type) : Type with constructor mk (a : Prop) (x : a) : BadCtorParam a.",
+      "tags": [
+        "inductive",
+        "constructor",
+        "soundness"
+      ],
+      "bytes": 7527,
+      "lines": 125,
+      "sha256_16": "6d158545dfec8383"
+    },
+    {
+      "id": "bad_prelude_str_empty_lit_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/bad_prelude_str_empty_lit_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-4.38/bad-prelude/str-empty-type-lit",
+      "spec_rule": "String literals must be rejected if `String` is not the genuine built-in structure (an empty `String` proves False!)",
+      "description": "Declares empty `inductive String : Type` (0 ctors) and defines `bad_str_empty : String := \"hello\"`.",
+      "tags": [
+        "bad-prelude",
+        "string",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 6490,
+      "lines": 108,
+      "sha256_16": "b53944dfa87a7c5b"
+    },
+    {
+      "id": "bad_prelude_str_wrong_ctor_lit_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/bad_prelude_str_wrong_ctor_lit_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-4.38/bad-prelude/str-wrong-ctor-lit",
+      "spec_rule": "String literals must be rejected when `String.mk` does not take the genuine String data field",
+      "description": "Declares `inductive String : Type | mk : Nat -> String` and defines `bad_str_wrong_ctor : String := \"hello\"`.",
+      "tags": [
+        "bad-prelude",
+        "string",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 7251,
+      "lines": 119,
+      "sha256_16": "346495bdac5a7c9f"
+    },
+    {
+      "id": "bad_prelude_bool_swapped_beq_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/bad_prelude_bool_swapped_beq_reject.ndjson",
+      "expected": "reject",
+      "origin": "arena-4.38/bad-prelude/forged-nat-beq",
+      "spec_rule": "Native Nat.beq fast-path must not fire on a forged Nat.beq := false or swapped Bool constructors",
+      "description": "Declares swapped Bool and `def Nat.beq _ _ := Bool.false`, then attempts `Eq Bool (Nat.beq 0 0) Bool.true`.",
+      "tags": [
+        "bad-prelude",
+        "nat-ops",
+        "bool",
+        "soundness",
+        "arena-killer"
+      ],
+      "bytes": 8479,
+      "lines": 142,
+      "sha256_16": "ae70229999a836cf"
+    },
+    {
+      "id": "bad_prelude_nat_add_axiom_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/bad_prelude_nat_add_axiom_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/builtin-axiom",
+      "spec_rule": "Native Nat.add fast-path must never reduce an axiom named Nat.add",
+      "description": "Declares `axiom Nat.add : Nat -> Nat -> Nat` and attempts `Eq Nat (Nat.add 2 3) 5` via Eq.refl.",
+      "tags": [
+        "bad-prelude",
+        "nat-ops",
+        "soundness"
+      ],
+      "bytes": 6499,
+      "lines": 119,
+      "sha256_16": "ca45acca546b5129"
+    },
+    {
+      "id": "bad_prelude_nat_add_wrong_type_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/bad_prelude_nat_add_wrong_type_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/builtin-wrong-type",
+      "spec_rule": "A definition named Nat.add with wrong type `Nat -> Nat` must be treated as an ordinary definition",
+      "description": "Declares `def Nat.add (x : Nat) : Nat := x` and attempts `Eq Nat (Nat.add 2) 5`.",
+      "tags": [
+        "bad-prelude",
+        "nat-ops",
+        "soundness"
+      ],
+      "bytes": 6444,
+      "lines": 116,
+      "sha256_16": "5bfbc8af01b76d51"
+    },
+    {
+      "id": "str_lit_without_string_decl_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/str_lit_without_string_decl_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/literal-before-decl",
+      "spec_rule": "String literals must be rejected when `String` has not been declared in the environment",
+      "description": "Defines `bad_str_undecl : Nat := \"hello\"` without declaring `String`.",
+      "tags": [
+        "bad-prelude",
+        "string",
+        "soundness"
+      ],
+      "bytes": 5805,
+      "lines": 101,
+      "sha256_16": "54bd9cfd62320c89"
+    },
+    {
+      "id": "let_ill_typed_in_decl_type_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/let_ill_typed_in_decl_type_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/let-in-type",
+      "spec_rule": "An unused ill-typed let binding inside a declaration's type must be type-checked and rejected (not eagerly zeta-erased)",
+      "description": "Declares `axiom bad_let_in_type : (let x : Nat := Bool.true; Prop)`.",
+      "tags": [
+        "let",
+        "type-check",
+        "soundness"
+      ],
+      "bytes": 7988,
+      "lines": 129,
+      "sha256_16": "a5564f94c4198240"
+    },
+    {
+      "id": "nat_rec_on_lit_zero_and_succ_ok",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/nat_rec_on_lit_zero_and_succ_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/lit-iota",
+      "spec_rule": "Nat.rec iota reduction must expand natVal 0 and natVal (k+1) literals properly",
+      "description": "Checks Nat.rec (fun _ => Nat) 10 (fun _ ih => ih + 1) on natVal 0 (= 10) and natVal 3 (= 13).",
+      "tags": [
+        "recursor",
+        "literals"
+      ],
+      "bytes": 6772,
+      "lines": 126,
+      "sha256_16": "044f5b3d926bfdb2"
+    },
+    {
+      "id": "nat_rec_on_lit_mismatch_reject",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/nat_rec_on_lit_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/lit-iota",
+      "spec_rule": "Nat.rec on natVal 3 (= 13) must not equate with 10",
+      "description": "Attempts Eq Nat (Nat.rec ... 10 ... 3) 10 via Eq.refl.",
+      "tags": [
+        "recursor",
+        "literals",
+        "soundness"
+      ],
+      "bytes": 6525,
+      "lines": 120,
+      "sha256_16": "007e0216afd5675b"
+    },
+    {
+      "id": "nat_ops_edge_zero_ok",
+      "category": "18-bad-prelude-and-literals",
+      "path": "vectors/18-bad-prelude-and-literals/nat_ops_edge_zero_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/nat-ops-edges",
+      "spec_rule": "Native Nat ops must agree on zero and 2^64 saturating-sub, mul, pred, and add boundaries",
+      "description": "Checks Nat.sub 0 1 = 0, Nat.sub 0 2^64 = 0, Nat.mul 0 2^64 = 0, Nat.pred 0 = 0, and Nat.add 2^64 0 = 2^64.",
+      "tags": [
+        "nat-ops",
+        "bignat",
+        "boundary"
+      ],
+      "bytes": 9986,
+      "lines": 184,
+      "sha256_16": "a6cc14f0015ed95c"
     }
   ]
 }

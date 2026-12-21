@@ -43,7 +43,7 @@ Every checker is evaluated under the **`lean-kernel-arena` 3-valued exit contrac
 | **3. Systems Hygiene & Determinism** | Identical verdicts across `-j 1`, `-j 2`, `-j 4`; tight-stack (`--stack-mb 4`) torture & `Nat.shiftLeft 1 (2^30)` OOM bomb suite with Peak RSS logging (`wait4`); optional sanitizer/static-analysis hook (`--sanitizer-cmd`). | `scripts/hygiene.py` |
 | **4. Structured Reporting & Assurance Tagging** | Prints a 4-signal pass/fail summary table tagged with Assurance Tier (`Empirical [Fuzz + N-Way]` vs `Refinement-Proved`) and exits non-zero on any regression. | `scripts/verify.sh` |
 
-## 16-Category Spec & Historical Bug Matrix
+## 18-Category Spec & Historical Bug Matrix
 
 All `vectors/<category>/*.ndjson` files are pre-generated and committed alongside `manifest.json` (regenerated deterministically via `python3 scripts/generate.py`), so you do **not** need Lean installed just to run the conformance suite!
 
@@ -65,6 +65,8 @@ All `vectors/<category>/*.ndjson` files are pre-generated and committed alongsid
 | `14` | `14-binder-scope-infer-paths` | `infer`-only (`type_of(Pi)`) `FVar` aliasing via `proof_irrel`, distinct identical-domain dependent binders, escaping `let` locals, `nondep=true` zeta, `bvar >= 64` bitmask boundary, pervasive `MData` |
 | `15` | `15-fastpath-opt-traps` | K-recursor false index equality (`Eq Bool true false`), unused-arg dependent domain partial apps, polymorphic `Prop` `Proj` at `u=1`, over-applied `Quot.lift`, `eta_struct` LHS/RHS symmetry |
 | `16` | `16-sentinels-names-boundaries` | Macro-scoped names (`_@`/`_hyg`), `u64` numeric name components (`0` vs `2^32` vs `2^63-1`), `2^64-1`/`2^64` BigNat boundary & wraparound, anti-hash-consing duplicate `ie` IDs |
+| `17` | `17-recursor-and-inductive-forgery` | Arena's #1 killers: `rec-rule`/`rec-type` proof-irrel forgery, `inductive-undeclared-universe`, `inductive-split-all`, `unit-rec-rule`, motive univ collision, indexed struct-eta, `eta_struct` param mismatch, non-uniform mutual blocks, ctor return/param forgery |
+| `18` | `18-bad-prelude-and-literals` | Live Arena `bad-prelude` killers: empty/wrong-ctor `String` literals, swapped `Bool` + forged `Nat.beq`, `axiom`/`wrong-type` `Nat.add`, `strVal` without `String`, ill-typed `let` in decl `type`, `Nat.rec` on literals, `Nat` zero/`2^64` edges |
 
 See [`docs/BUG_CATALOG.md`](docs/BUG_CATALOG.md) for detailed root-cause writeups of every historical bug class, and [`docs/VERIFICATION_ARCHITECTURE.md`](docs/VERIFICATION_ARCHITECTURE.md) for the two-tier assurance ladder (`Empirical [Fuzz + N-Way]` -> `Refinement-Proved`, including architectural lessons from `zksecurity/leap`'s Charon/Aeneas/`metalean` proof chain).
 
