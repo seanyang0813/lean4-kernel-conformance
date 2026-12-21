@@ -1,4 +1,4 @@
-"""Unified registry of all 12 Lean 4 Kernel Conformance & Historical Bug categories."""
+"""Unified registry of all 16 Lean 4 Kernel Conformance & Adversarial Audit categories."""
 
 from __future__ import annotations
 
@@ -11,6 +11,12 @@ from .suites_advanced import (
     cat_10_primitives_bignat,
     cat_11_open_term_cache_traps,
     cat_12_stack_safety_stress,
+)
+from .suites_adversarial import (
+    cat_13_cache_state_isolation,
+    cat_14_binder_scope_infer_paths,
+    cat_15_fastpath_opt_traps,
+    cat_16_sentinels_names_boundaries,
 )
 from .suites_core import (
     TestCase,
@@ -38,6 +44,10 @@ def all_test_cases() -> List[TestCase]:
         cat_10_primitives_bignat,
         cat_11_open_term_cache_traps,
         cat_12_stack_safety_stress,
+        cat_13_cache_state_isolation,
+        cat_14_binder_scope_infer_paths,
+        cat_15_fastpath_opt_traps,
+        cat_16_sentinels_names_boundaries,
     ):
         cases.extend(fn())
     seen: set[str] = set()

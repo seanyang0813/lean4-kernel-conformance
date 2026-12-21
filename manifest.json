@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "export_format": "lean4export 3.1.0",
-  "total": 74,
-  "accept": 31,
-  "reject": 43,
+  "total": 101,
+  "accept": 42,
+  "reject": 59,
   "categories": {
     "01-export-integrity": {
       "accept": 1,
@@ -52,6 +52,22 @@
     "12-stack-safety-stress": {
       "accept": 5,
       "reject": 4
+    },
+    "13-cache-state-isolation": {
+      "accept": 1,
+      "reject": 4
+    },
+    "14-binder-scope-infer-paths": {
+      "accept": 5,
+      "reject": 4
+    },
+    "15-fastpath-opt-traps": {
+      "accept": 2,
+      "reject": 5
+    },
+    "16-sentinels-names-boundaries": {
+      "accept": 3,
+      "reject": 3
     }
   },
   "tests": [
@@ -64,9 +80,9 @@
       "spec_rule": "env.unique_decl_name",
       "description": "Duplicate declaration name in environment must be rejected.",
       "tags": [],
-      "bytes": 5793,
+      "bytes": 5795,
       "lines": 101,
-      "sha256_16": "740d9948e4388a96"
+      "sha256_16": "9011399fabb96dca"
     },
     {
       "id": "anon_decl_name_reject",
@@ -77,9 +93,9 @@
       "spec_rule": "env.non_anonymous_decl",
       "description": "Declaration with anonymous name ID 0 must be rejected.",
       "tags": [],
-      "bytes": 5685,
+      "bytes": 5687,
       "lines": 99,
-      "sha256_16": "34a9510bd16781cb"
+      "sha256_16": "49fb6e2c769f3ca9"
     },
     {
       "id": "loose_bvar_def_reject",
@@ -90,9 +106,9 @@
       "spec_rule": "expr.closed_decl",
       "description": "Unbound de Bruijn variable BVar(0) in top-level def value must be rejected.",
       "tags": [],
-      "bytes": 5770,
+      "bytes": 5772,
       "lines": 100,
-      "sha256_16": "aa3c4be15cf93dd1"
+      "sha256_16": "a0ed6a5d0ac477d3"
     },
     {
       "id": "loose_bvar_type_reject",
@@ -103,9 +119,9 @@
       "spec_rule": "expr.closed_decl",
       "description": "Unbound de Bruijn variable BVar(0) in top-level axiom type must be rejected.",
       "tags": [],
-      "bytes": 5728,
+      "bytes": 5730,
       "lines": 100,
-      "sha256_16": "596d05c7d7cc0daf"
+      "sha256_16": "c35c73ad6983ac94"
     },
     {
       "id": "forward_ref_const_reject",
@@ -116,9 +132,9 @@
       "spec_rule": "env.backward_only_refs",
       "description": "Referencing a constant declared later in the export stream must be rejected (catches parallel Phase-2 visibility bugs).",
       "tags": [],
-      "bytes": 5925,
+      "bytes": 5927,
       "lines": 103,
-      "sha256_16": "f0ec3f1ca51db064"
+      "sha256_16": "f7340138e30c7828"
     },
     {
       "id": "unknown_const_reject",
@@ -129,9 +145,9 @@
       "spec_rule": "env.const_defined",
       "description": "Referencing an undeclared constant must be rejected.",
       "tags": [],
-      "bytes": 5855,
+      "bytes": 5857,
       "lines": 102,
-      "sha256_16": "c779c4dcc7e6118a"
+      "sha256_16": "8ac58110a4903800"
     },
     {
       "id": "const_level_arity_mismatch_reject",
@@ -142,9 +158,9 @@
       "spec_rule": "level.param_arity",
       "description": "Instantiating a constant with wrong number of universe arguments must be rejected.",
       "tags": [],
-      "bytes": 5807,
+      "bytes": 5809,
       "lines": 101,
-      "sha256_16": "9ee636adba6285c4"
+      "sha256_16": "f91fc08e4ae963b5"
     },
     {
       "id": "dup_level_param_reject",
@@ -155,9 +171,9 @@
       "spec_rule": "level.unique_params",
       "description": "Declaration with duplicate universe parameter names must be rejected.",
       "tags": [],
-      "bytes": 5733,
+      "bytes": 5735,
       "lines": 100,
-      "sha256_16": "f88b7640cc2b1e8a"
+      "sha256_16": "3cb79fd6d56617f9"
     },
     {
       "id": "unsafe_ref_from_safe_reject",
@@ -168,9 +184,9 @@
       "spec_rule": "safety.safe_no_unsafe_ref",
       "description": "Safe declaration referencing an unsafe axiom must be rejected.",
       "tags": [],
-      "bytes": 5926,
+      "bytes": 5928,
       "lines": 103,
-      "sha256_16": "f304a20b0c45b72f"
+      "sha256_16": "82903392468de870"
     },
     {
       "id": "mdata_transparent_ok",
@@ -181,9 +197,9 @@
       "spec_rule": "expr.mdata_transparent",
       "description": "Metadata wrappers (mdata) are transparent in both typing and definitional equality.",
       "tags": [],
-      "bytes": 6266,
+      "bytes": 6268,
       "lines": 112,
-      "sha256_16": "d3437de5b830cb11"
+      "sha256_16": "bd82fc95e8100a3b"
     },
     {
       "id": "imax_zero_collapse_ok",
@@ -194,9 +210,9 @@
       "spec_rule": "level.imax_zero",
       "description": "imax u 0 simplifies identically to 0 (Prop).",
       "tags": [],
-      "bytes": 6044,
+      "bytes": 6046,
       "lines": 110,
-      "sha256_16": "3e56466adfafa898"
+      "sha256_16": "cc783575a61cb7be"
     },
     {
       "id": "imax_succ_to_max_ok",
@@ -207,9 +223,9 @@
       "spec_rule": "level.imax_succ",
       "description": "imax u (succ v) simplifies identically to max u (succ v).",
       "tags": [],
-      "bytes": 6145,
-      "lines": 115,
-      "sha256_16": "46688c3b55cbbcab"
+      "bytes": 6204,
+      "lines": 117,
+      "sha256_16": "12681ce6ffe61421"
     },
     {
       "id": "max_comm_assoc_idem_ok",
@@ -220,9 +236,9 @@
       "spec_rule": "level.max_algebra",
       "description": "Universe max satisfies commutativity, associativity, and idempotence.",
       "tags": [],
-      "bytes": 6237,
-      "lines": 118,
-      "sha256_16": "cb1e1a3d6a6daccd"
+      "bytes": 6299,
+      "lines": 120,
+      "sha256_16": "9250c8c1df7ee727"
     },
     {
       "id": "imax_nonzero_mismatch_reject",
@@ -233,9 +249,9 @@
       "spec_rule": "level.imax_not_max",
       "description": "imax u v is NOT equal to max u v because v may be instantiated to 0.",
       "tags": [],
-      "bytes": 6126,
-      "lines": 114,
-      "sha256_16": "397a28a8fca00847"
+      "bytes": 6185,
+      "lines": 116,
+      "sha256_16": "530f0c1bbdac2d48"
     },
     {
       "id": "undeclared_level_param_sort_reject",
@@ -246,9 +262,9 @@
       "spec_rule": "level.param_declared",
       "description": "Undeclared universe parameter in Sort must be rejected.",
       "tags": [],
-      "bytes": 5816,
+      "bytes": 5818,
       "lines": 103,
-      "sha256_16": "0612703e42d275c2"
+      "sha256_16": "6a9c4d3cff98c89b"
     },
     {
       "id": "undeclared_level_param_const_reject",
@@ -259,9 +275,9 @@
       "spec_rule": "level.param_declared",
       "description": "Undeclared universe parameter in Const universe argument must be rejected.",
       "tags": [],
-      "bytes": 5876,
+      "bytes": 5878,
       "lines": 103,
-      "sha256_16": "f2d246e1031162d7"
+      "sha256_16": "a62b3d6a290adf83"
     },
     {
       "id": "sort_succ_level_mismatch_reject",
@@ -272,9 +288,9 @@
       "spec_rule": "typing.sort_succ",
       "description": "Type 0 : Type 0 (impredicative Type) must be rejected.",
       "tags": [],
-      "bytes": 5779,
+      "bytes": 5781,
       "lines": 100,
-      "sha256_16": "43593c54ae1efcda"
+      "sha256_16": "13707f0a24eb0c0a"
     },
     {
       "id": "closure_level_subst_distinct_reject",
@@ -285,9 +301,9 @@
       "spec_rule": "conv.closure_level_sub",
       "description": "Lambdas sharing identical AST body and value env but distinct universe substitutions (K.{0} vs K.{1}) must NOT compare equal.",
       "tags": [],
-      "bytes": 6603,
+      "bytes": 6605,
       "lines": 120,
-      "sha256_16": "de8e4a4a0b317f69"
+      "sha256_16": "45308e51003b7550"
     },
     {
       "id": "univ_poly_id_ok",
@@ -298,9 +314,9 @@
       "spec_rule": "level.polymorphism",
       "description": "Universe-polymorphic identity instantiated across multiple universe levels.",
       "tags": [],
-      "bytes": 7052,
+      "bytes": 7054,
       "lines": 130,
-      "sha256_16": "2c6a5f6c8f325f5b"
+      "sha256_16": "27191fc5e9de3b01"
     },
     {
       "id": "beta_zeta_basic_ok",
@@ -311,9 +327,9 @@
       "spec_rule": "conv.beta_zeta",
       "description": "Combined beta and zeta (letE) reduction equivalence.",
       "tags": [],
-      "bytes": 6273,
+      "bytes": 6275,
       "lines": 113,
-      "sha256_16": "ddbb28f28e140465"
+      "sha256_16": "b2e8f84d225abfb8"
     },
     {
       "id": "thm_must_be_prop_reject",
@@ -324,9 +340,9 @@
       "spec_rule": "decl.thm_is_prop",
       "description": "Theorem declaration whose type is not in Prop (Sort 0) must be rejected.",
       "tags": [],
-      "bytes": 5736,
+      "bytes": 5738,
       "lines": 100,
-      "sha256_16": "319d6f438c7e745b"
+      "sha256_16": "d03503c03ebce038"
     },
     {
       "id": "opaque_no_unfold_reject",
@@ -337,9 +353,9 @@
       "spec_rule": "decl.opaque_no_delta",
       "description": "Opaque declarations must NEVER unfold in kernel definitional equality.",
       "tags": [],
-      "bytes": 6162,
+      "bytes": 6164,
       "lines": 110,
-      "sha256_16": "163133d78a22887a"
+      "sha256_16": "6133ed0609808b52"
     },
     {
       "id": "irreducible_def_must_unfold_ok",
@@ -350,9 +366,9 @@
       "spec_rule": "decl.irreducible_def_delta",
       "description": "A def marked @[irreducible] (hints='opaque') is ONLY a reducibility hint and MUST still unfold in the kernel.",
       "tags": [],
-      "bytes": 6176,
+      "bytes": 6178,
       "lines": 110,
-      "sha256_16": "c9b6cae801a00e5f"
+      "sha256_16": "7c62fc8a7145a389"
     },
     {
       "id": "let_ill_typed_unused_reject",
@@ -363,9 +379,9 @@
       "spec_rule": "typing.let_check_unused",
       "description": "An ill-typed let binding MUST be rejected even if the bound variable is never referenced in the body.",
       "tags": [],
-      "bytes": 5893,
+      "bytes": 5895,
       "lines": 102,
-      "sha256_16": "d3d5a5150f2e7e5b"
+      "sha256_16": "a0ca44678c1b727f"
     },
     {
       "id": "let_type_not_sort_reject",
@@ -376,9 +392,9 @@
       "spec_rule": "typing.let_type_is_sort",
       "description": "A let binding whose type annotation is not a Sort must be rejected.",
       "tags": [],
-      "bytes": 5883,
+      "bytes": 5885,
       "lines": 102,
-      "sha256_16": "3679de23b1d39eb3"
+      "sha256_16": "56b2b28f521b3aa5"
     },
     {
       "id": "unfold_plain_trimmed_telescope_ok",
@@ -389,9 +405,9 @@
       "spec_rule": "conv.delta_lam_telescope",
       "description": "Delta unfolding of multi-arg lambda with unused parameters matches expected argument.",
       "tags": [],
-      "bytes": 6813,
+      "bytes": 6815,
       "lines": 122,
-      "sha256_16": "089cd6844c11398c"
+      "sha256_16": "54569a8be1fe6b23"
     },
     {
       "id": "fun_eta_ok",
@@ -402,9 +418,9 @@
       "spec_rule": "conv.fun_eta",
       "description": "(fun x => f x) == f by function eta equivalence.",
       "tags": [],
-      "bytes": 6342,
+      "bytes": 6344,
       "lines": 114,
-      "sha256_16": "a2aa48c21f1bb891"
+      "sha256_16": "05402a24ce2324c1"
     },
     {
       "id": "fun_eta_mismatch_reject",
@@ -415,9 +431,9 @@
       "spec_rule": "conv.fun_eta",
       "description": "(fun _ => f 0) != f must be rejected.",
       "tags": [],
-      "bytes": 6344,
+      "bytes": 6346,
       "lines": 114,
-      "sha256_16": "ff1b00bb631061c1"
+      "sha256_16": "da44063d4a83f2f4"
     },
     {
       "id": "proof_irrelevance_prop_ok",
@@ -428,9 +444,9 @@
       "spec_rule": "conv.proof_irrelevance",
       "description": "Two distinct axioms inhabiting the same Prop are definitionally equal.",
       "tags": [],
-      "bytes": 6411,
+      "bytes": 6413,
       "lines": 116,
-      "sha256_16": "6213fa12031dcf85"
+      "sha256_16": "2f832583ab9f9ef0"
     },
     {
       "id": "proof_irrelevance_type_reject",
@@ -441,9 +457,9 @@
       "spec_rule": "conv.no_irrel_in_type",
       "description": "Distinct constructors Bool.false and Bool.true in Type 0 must NOT compare equal.",
       "tags": [],
-      "bytes": 8169,
+      "bytes": 8171,
       "lines": 135,
-      "sha256_16": "67dedf8bab25f5ff"
+      "sha256_16": "9ce08f593a7d984d"
     },
     {
       "id": "struct_eta_basic_ok",
@@ -454,9 +470,9 @@
       "spec_rule": "conv.struct_eta",
       "description": "Pair.mk (Pair.0 p) (Pair.1 p) == p by structure eta.",
       "tags": [],
-      "bytes": 9089,
+      "bytes": 9091,
       "lines": 158,
-      "sha256_16": "e1e87449a8919ea9"
+      "sha256_16": "f77df4872f0e0e7e"
     },
     {
       "id": "unit_like_struct_eta_ok",
@@ -467,9 +483,9 @@
       "spec_rule": "conv.unit_struct_eta",
       "description": "0-field non-indexed structure MyUnit satisfies eta (MyUnit.mk == u).",
       "tags": [],
-      "bytes": 7315,
+      "bytes": 7317,
       "lines": 124,
-      "sha256_16": "797d34e4b6bb3c78"
+      "sha256_16": "c4b57683ad887287"
     },
     {
       "id": "indexed_zero_field_no_eta_reject",
@@ -480,9 +496,9 @@
       "spec_rule": "conv.no_eta_indexed",
       "description": "Indexed 0-field inductive (IdxUnit : Nat -> Type 0) must NOT allow structure eta.",
       "tags": [],
-      "bytes": 7577,
+      "bytes": 7579,
       "lines": 128,
-      "sha256_16": "53288b457621c927"
+      "sha256_16": "29f8943829493188"
     },
     {
       "id": "recursive_one_ctor_no_eta_reject",
@@ -493,9 +509,9 @@
       "spec_rule": "conv.no_eta_recursive",
       "description": "Recursive 1-ctor inductive RecBox allows projection .0, but MUST NOT allow structure eta.",
       "tags": [],
-      "bytes": 7910,
+      "bytes": 7912,
       "lines": 136,
-      "sha256_16": "925e4b91418dd14c"
+      "sha256_16": "59b8ceaba23e9059"
     },
     {
       "id": "proj_type_struct_ok",
@@ -506,9 +522,9 @@
       "spec_rule": "proj.reduce_type",
       "description": "Standard .0 and .1 projections on a Type structure.",
       "tags": [],
-      "bytes": 9123,
+      "bytes": 9125,
       "lines": 159,
-      "sha256_16": "22ce9ef25ec4f750"
+      "sha256_16": "eba5e76212b15647"
     },
     {
       "id": "proj_prop_struct_prop_field_ok",
@@ -519,9 +535,9 @@
       "spec_rule": "proj.prop_to_prop",
       "description": "Projecting a Prop field from a Prop structure (MyAnd.0) is allowed.",
       "tags": [],
-      "bytes": 8893,
+      "bytes": 8895,
       "lines": 152,
-      "sha256_16": "520eec489427361a"
+      "sha256_16": "97e5ab0eb640db85"
     },
     {
       "id": "proj_prop_struct_data_field_reject",
@@ -532,9 +548,9 @@
       "spec_rule": "proj.no_data_from_prop",
       "description": "Projecting a non-Prop (Nat) field out of a Prop structure destroys proof irrelevance and must be rejected.",
       "tags": [],
-      "bytes": 7418,
+      "bytes": 7420,
       "lines": 122,
-      "sha256_16": "cd6df4bfcaff61f5"
+      "sha256_16": "aa5192a14c9f0c59"
     },
     {
       "id": "proj_non_structure_multi_ctor_reject",
@@ -545,9 +561,9 @@
       "spec_rule": "proj.single_ctor_only",
       "description": "Projecting on a multi-constructor inductive (Bool) must be rejected.",
       "tags": [],
-      "bytes": 8004,
+      "bytes": 8006,
       "lines": 129,
-      "sha256_16": "05229abf458e68c8"
+      "sha256_16": "0cbac4c2ee6e5c9d"
     },
     {
       "id": "proj_wrong_sname_reject",
@@ -558,9 +574,9 @@
       "spec_rule": "proj.sname_match",
       "description": "Proj(PairB, 0, val_of_PairA) with mismatched struct name must be rejected.",
       "tags": [],
-      "bytes": 10784,
+      "bytes": 10786,
       "lines": 176,
-      "sha256_16": "601646c1c5e902a5"
+      "sha256_16": "06e7a48110e2073e"
     },
     {
       "id": "proj_index_oob_reject",
@@ -571,9 +587,9 @@
       "spec_rule": "proj.idx_in_bounds",
       "description": "Projection index >= numFields must be rejected.",
       "tags": [],
-      "bytes": 8575,
+      "bytes": 8577,
       "lines": 145,
-      "sha256_16": "7d07b156425382b8"
+      "sha256_16": "aeeb6dd023b690c6"
     },
     {
       "id": "proj_recursive_one_ctor_ok",
@@ -584,9 +600,9 @@
       "spec_rule": "proj.recursive_one_ctor",
       "description": "Projection .0 on a recursive 1-ctor inductive (RecBox) IS allowed (unlike eta).",
       "tags": [],
-      "bytes": 7911,
+      "bytes": 7913,
       "lines": 136,
-      "sha256_16": "65bad22289498e2e"
+      "sha256_16": "da55b8137de4e598"
     },
     {
       "id": "positivity_direct_negative_reject",
@@ -597,9 +613,9 @@
       "spec_rule": "inductive.strict_positivity",
       "description": "Direct negative occurrence `Bad | mk : (Bad -> Nat) -> Bad` violates strict positivity.",
       "tags": [],
-      "bytes": 7134,
+      "bytes": 7136,
       "lines": 117,
-      "sha256_16": "c7660e4889f8fc8f"
+      "sha256_16": "16a005a86a778091"
     },
     {
       "id": "positivity_double_negative_reject",
@@ -610,9 +626,9 @@
       "spec_rule": "inductive.strict_positivity",
       "description": "Non-strictly-positive double negation `Bad | mk : ((Bad -> Nat) -> Nat) -> Bad` must be rejected.",
       "tags": [],
-      "bytes": 7248,
+      "bytes": 7250,
       "lines": 119,
-      "sha256_16": "2fba989efb604a94"
+      "sha256_16": "1819e6174b8d02b7"
     },
     {
       "id": "positivity_whnf_hidden_negative_reject",
@@ -623,9 +639,9 @@
       "spec_rule": "inductive.positivity_whnf",
       "description": "Negative occurrence hidden behind a transparent `def NegAlias A := A -> Nat` must be unfolded and rejected.",
       "tags": [],
-      "bytes": 7501,
+      "bytes": 7503,
       "lines": 123,
-      "sha256_16": "8075269711455628"
+      "sha256_16": "8aa0c2d3d922dfb7"
     },
     {
       "id": "positivity_reflexive_fun_codomain_ok",
@@ -636,9 +652,9 @@
       "spec_rule": "inductive.reflexive_positive",
       "description": "Reflexive strictly positive inductive `InfTree | node : (Nat -> InfTree) -> InfTree` must be accepted.",
       "tags": [],
-      "bytes": 8320,
+      "bytes": 8322,
       "lines": 138,
-      "sha256_16": "46ad689d38b59bb4"
+      "sha256_16": "924a74be69d6b731"
     },
     {
       "id": "large_elim_empty_prop_ok",
@@ -649,9 +665,9 @@
       "spec_rule": "inductive.large_elim_empty",
       "description": "0-constructor Prop inductive (False) allows large elimination into Sort u.",
       "tags": [],
-      "bytes": 6345,
+      "bytes": 6347,
       "lines": 106,
-      "sha256_16": "86ea6afaaa34bb17"
+      "sha256_16": "04add2f757729169"
     },
     {
       "id": "large_elim_or_prop_reject",
@@ -662,9 +678,9 @@
       "spec_rule": "inductive.no_large_elim_multi_ctor",
       "description": "2-constructor Prop inductive (Or) must NOT allow large elimination into Sort u.",
       "tags": [],
-      "bytes": 9255,
+      "bytes": 9257,
       "lines": 153,
-      "sha256_16": "c168e7793b549e95"
+      "sha256_16": "1e0f2f8fec0872ab"
     },
     {
       "id": "large_elim_exists_prop_reject",
@@ -675,9 +691,9 @@
       "spec_rule": "inductive.no_large_elim_nonprop_field",
       "description": "1-constructor Prop inductive carrying a non-Prop (Nat) field must NOT allow large elimination.",
       "tags": [],
-      "bytes": 7060,
+      "bytes": 7062,
       "lines": 116,
-      "sha256_16": "2ca3a1e7dfbf91f2"
+      "sha256_16": "5db89a8dd2ee7105"
     },
     {
       "id": "k_flag_forged_on_non_k_prop_reject",
@@ -688,9 +704,9 @@
       "spec_rule": "inductive.derive_k_flag",
       "description": "Forging k=true on a Prop inductive whose single constructor has nfields > 0 must be rejected.",
       "tags": [],
-      "bytes": 7484,
+      "bytes": 7486,
       "lines": 124,
-      "sha256_16": "8f754cd7c317a90a"
+      "sha256_16": "c276651f3c57763e"
     },
     {
       "id": "forged_rec_rule_rhs_reject",
@@ -701,9 +717,9 @@
       "spec_rule": "inductive.derive_rec_rules",
       "description": "Exported recursor rule RHS must match kernel-derived iota rule (cannot trust exported rules).",
       "tags": [],
-      "bytes": 7242,
+      "bytes": 7244,
       "lines": 118,
-      "sha256_16": "81d150e76b461ef3"
+      "sha256_16": "33d92a7115e28a23"
     },
     {
       "id": "k_reduction_open_eq_ok",
@@ -714,9 +730,9 @@
       "spec_rule": "conv.k_reduction",
       "description": "K-reduction reduces Eq.rec on an opaque proof axiom `h : Eq 0 0` because endpoints are defeq.",
       "tags": [],
-      "bytes": 6703,
+      "bytes": 6705,
       "lines": 124,
-      "sha256_16": "19ad110560fd5944"
+      "sha256_16": "18c6932c2db363e2"
     },
     {
       "id": "mutual_even_odd_iota_ok",
@@ -727,9 +743,9 @@
       "spec_rule": "inductive.mutual_iota",
       "description": "Mutual Even/Odd inductive validation and cross-recursor iota reduction.",
       "tags": [],
-      "bytes": 12227,
+      "bytes": 12229,
       "lines": 206,
-      "sha256_16": "00069d7141984161"
+      "sha256_16": "32dd9d4be3fce43f"
     },
     {
       "id": "mutual_even_odd_corrupted_rec_reject",
@@ -740,9 +756,9 @@
       "spec_rule": "inductive.mutual_rec_verify",
       "description": "Mutual inductive whose recursor rule calls wrong mutual recursor must be rejected.",
       "tags": [],
-      "bytes": 10813,
+      "bytes": 10815,
       "lines": 174,
-      "sha256_16": "78d1c1f9edb06233"
+      "sha256_16": "98b0cfdbdfee064c"
     },
     {
       "id": "let_zeta_inside_inductive_ok",
@@ -753,9 +769,9 @@
       "spec_rule": "inductive.ctor_let_zeta",
       "description": "Constructor type containing a zeta-reducible let binding (`let T := Nat in T -> LetBox`) must be accepted.",
       "tags": [],
-      "bytes": 7133,
+      "bytes": 7135,
       "lines": 117,
-      "sha256_16": "69f063a3383920a9"
+      "sha256_16": "03f83f198374d5ed"
     },
     {
       "id": "quot_lift_reduction_ok",
@@ -766,9 +782,9 @@
       "spec_rule": "quot.lift_reduction",
       "description": "Quot.lift f h (Quot.mk r a) reduces definitionally to f a.",
       "tags": [],
-      "bytes": 10264,
-      "lines": 189,
-      "sha256_16": "ec59bb3b5232158a"
+      "bytes": 10345,
+      "lines": 192,
+      "sha256_16": "10102bfe3b9ebd65"
     },
     {
       "id": "quot_without_eq_reject",
@@ -818,9 +834,9 @@
       "spec_rule": "prim.bignat_arith",
       "description": "96-bit+ BigNat addition, multiplication, subtraction, and saturating subtraction.",
       "tags": [],
-      "bytes": 10063,
+      "bytes": 10065,
       "lines": 185,
-      "sha256_16": "c4eb261cc5d42339"
+      "sha256_16": "e37a4864c2a872ff"
     },
     {
       "id": "bignat_mismatch_reject",
@@ -831,9 +847,9 @@
       "spec_rule": "prim.bignat_eq",
       "description": "Off-by-1 mismatch on 100-bit BigNat addition must be rejected.",
       "tags": [],
-      "bytes": 8991,
+      "bytes": 8993,
       "lines": 161,
-      "sha256_16": "272add4498f566d1"
+      "sha256_16": "6a9107e17f7fefdb"
     },
     {
       "id": "nat_open_mul_zero_child_ok",
@@ -844,9 +860,9 @@
       "spec_rule": "prim.nat_open_child_fallback",
       "description": "Nat.add (Nat.mul x 0) 1 == 1 for opaque axiom x : Nat (native Nat fast path must fall back to delta unfolding on open child ops).",
       "tags": [],
-      "bytes": 9106,
+      "bytes": 9108,
       "lines": 165,
-      "sha256_16": "59a1bef34ba5dcaa"
+      "sha256_16": "01a3e57acc37b5ae"
     },
     {
       "id": "open_struct_eta_in_inductive_ok",
@@ -857,9 +873,9 @@
       "spec_rule": "inductive.open_struct_eta",
       "description": "Open-term structure eta (`Pair.mk x.0 x.1 == x`) inside inductive constructor parameter matching must succeed.",
       "tags": [],
-      "bytes": 10324,
+      "bytes": 10326,
       "lines": 170,
-      "sha256_16": "6fa33b7949d3a13f"
+      "sha256_16": "c71cf645ebc1bf18"
     },
     {
       "id": "open_nat_add_in_inductive_ok",
@@ -870,9 +886,9 @@
       "spec_rule": "inductive.open_nat_unfold",
       "description": "Certified Nat.add must still unfold symbolically on open terms (`Nat.add n 0 == n`) inside inductive validation.",
       "tags": [],
-      "bytes": 10030,
+      "bytes": 10032,
       "lines": 169,
-      "sha256_16": "8d7b6cdfa73d5a2b"
+      "sha256_16": "341f713b2e81e135"
     },
     {
       "id": "poly_derive_parametricity_ok",
@@ -883,9 +899,9 @@
       "spec_rule": "cache.poly_parametricity",
       "description": "Warming a universe-polymorphic projection helper across u=0 and u=1 must preserve level parametricity.",
       "tags": [],
-      "bytes": 27188,
-      "lines": 555,
-      "sha256_16": "5c253ee8074e412e"
+      "bytes": 27272,
+      "lines": 558,
+      "sha256_16": "fb5a31e16b6c00c9"
     },
     {
       "id": "poly_derive_mismatch_reject",
@@ -896,9 +912,9 @@
       "spec_rule": "cache.poly_parametricity",
       "description": "Corrupted mismatch after warming universe-polymorphic helper across u=0 and u=1 must still reject.",
       "tags": [],
-      "bytes": 27260,
-      "lines": 557,
-      "sha256_16": "48266219f0d3ddab"
+      "bytes": 27344,
+      "lines": 560,
+      "sha256_16": "52833e6fc4a8f2ee"
     },
     {
       "id": "deep_nat_add_left_2p19_ok",
@@ -912,9 +928,9 @@
         "stack-stress",
         "pgo-trap"
       ],
-      "bytes": 10112,
+      "bytes": 10114,
       "lines": 182,
-      "sha256_16": "c8e81c4293306de6"
+      "sha256_16": "ca3b2cd1d4cb9e25"
     },
     {
       "id": "deep_nat_add_left_2p19_reject",
@@ -928,9 +944,9 @@
         "stack-stress",
         "pgo-trap"
       ],
-      "bytes": 10112,
+      "bytes": 10114,
       "lines": 182,
-      "sha256_16": "11d2d76837e85949"
+      "sha256_16": "ccd3c9ef6f651552"
     },
     {
       "id": "deep_nat_add_right_2p17_ok",
@@ -943,9 +959,9 @@
       "tags": [
         "stack-stress"
       ],
-      "bytes": 10147,
+      "bytes": 10149,
       "lines": 183,
-      "sha256_16": "0147439d47090713"
+      "sha256_16": "c591a8e3e4b7ccff"
     },
     {
       "id": "deep_nat_add_right_2p17_reject",
@@ -958,9 +974,9 @@
       "tags": [
         "stack-stress"
       ],
-      "bytes": 10147,
+      "bytes": 10149,
       "lines": 183,
-      "sha256_16": "f09e912890ba7f93"
+      "sha256_16": "be673249c9c52511"
     },
     {
       "id": "deep_nat_succ_2p17_ok",
@@ -973,9 +989,9 @@
       "tags": [
         "stack-stress"
       ],
-      "bytes": 7139,
+      "bytes": 7141,
       "lines": 130,
-      "sha256_16": "14879f67b8ca0959"
+      "sha256_16": "d2d794b7b2e64074"
     },
     {
       "id": "deep_proj_chain_20k_ok",
@@ -988,9 +1004,9 @@
       "tags": [
         "stack-stress"
       ],
-      "bytes": 2786648,
+      "bytes": 2786650,
       "lines": 40142,
-      "sha256_16": "de3bdd2cebea3515"
+      "sha256_16": "b0311be6c1092c8a"
     },
     {
       "id": "deep_proj_chain_20k_reject",
@@ -1003,9 +1019,9 @@
       "tags": [
         "stack-stress"
       ],
-      "bytes": 2786648,
+      "bytes": 2786650,
       "lines": 40142,
-      "sha256_16": "27582a4a8b5b3292"
+      "sha256_16": "ee7ec586be1aed33"
     },
     {
       "id": "deep_let_telescope_20k_ok",
@@ -1018,9 +1034,9 @@
       "tags": [
         "stack-stress"
       ],
-      "bytes": 1584364,
+      "bytes": 1584366,
       "lines": 20110,
-      "sha256_16": "dacdd430ad13c504"
+      "sha256_16": "44d3436711faff88"
     },
     {
       "id": "deep_let_telescope_20k_reject",
@@ -1033,9 +1049,457 @@
       "tags": [
         "stack-stress"
       ],
-      "bytes": 1584364,
+      "bytes": 1584366,
       "lines": 20110,
-      "sha256_16": "a33b215ef00fa968"
+      "sha256_16": "cf4e84af4741c3a6"
+    },
+    {
+      "id": "cache_overlay_level_leak_reject",
+      "category": "13-cache-state-isolation",
+      "path": "vectors/13-cache-state-isolation/cache_overlay_level_leak_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/cache-isolation",
+      "spec_rule": "Universe parameters must be validated per declaration; cached values from decl1 must not bypass decl2's levelParam scope",
+      "description": "Decl 1 declares [u] and checks Sort u : Sort (u+1); Decl 2 declares [] and reuses the exact same ie nodes.",
+      "tags": [
+        "cache",
+        "universe",
+        "soundness"
+      ],
+      "bytes": 567,
+      "lines": 10,
+      "sha256_16": "416f5897ae62ea69"
+    },
+    {
+      "id": "cache_swapped_level_params_reject",
+      "category": "13-cache-state-isolation",
+      "path": "vectors/13-cache-state-isolation/cache_swapped_level_params_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/cache-isolation",
+      "spec_rule": "Level substitution caches must distinguish PolyTy.{u, v} from PolyTy.{v, u}",
+      "description": "Warms session cache on PolyTy.{u, v} = PolyTy.{u, v}, then attempts PolyTy.{u, v} = PolyTy.{v, u} via Eq.refl.",
+      "tags": [
+        "cache",
+        "universe",
+        "soundness"
+      ],
+      "bytes": 6472,
+      "lines": 120,
+      "sha256_16": "12e19636e1d938e3"
+    },
+    {
+      "id": "cache_swapped_level_params_ok",
+      "category": "13-cache-state-isolation",
+      "path": "vectors/13-cache-state-isolation/cache_swapped_level_params_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/cache-isolation",
+      "spec_rule": "Valid declarations with swapped universe parameter lists [u, v] and [v, u] must both be accepted",
+      "description": "Positive control reusing PolyTy across [u, v] and [v, u] declarations.",
+      "tags": [
+        "cache",
+        "universe"
+      ],
+      "bytes": 6512,
+      "lines": 121,
+      "sha256_16": "9f332759fdffdd25"
+    },
+    {
+      "id": "cache_safety_mode_leak_reject",
+      "category": "13-cache-state-isolation",
+      "path": "vectors/13-cache-state-isolation/cache_safety_mode_leak_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/cache-isolation",
+      "spec_rule": "Memoized type checks from an unsafe declaration must NOT be reused when checking a safe declaration",
+      "description": "Decl 1 (unsafe) checks unsafeAx; Decl 2 (safe) reuses the exact same ie node.",
+      "tags": [
+        "cache",
+        "safety",
+        "soundness"
+      ],
+      "bytes": 768,
+      "lines": 13,
+      "sha256_16": "e43abb95417f74c7"
+    },
+    {
+      "id": "cache_opaque_vs_def_isolation_reject",
+      "category": "13-cache-state-isolation",
+      "path": "vectors/13-cache-state-isolation/cache_opaque_vs_def_isolation_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/cache-isolation",
+      "spec_rule": "Opaque constants must never unfold even when sharing the exact same body ie as an earlier reducible def",
+      "description": "Declares defA := a0 and opaque opqA := a0 with shared body ie, then attempts Eq A opqA a0 via Eq.refl.",
+      "tags": [
+        "cache",
+        "opacity",
+        "soundness"
+      ],
+      "bytes": 6793,
+      "lines": 123,
+      "sha256_16": "ba4761906a50ad7d"
+    },
+    {
+      "id": "infer_pi_proof_irrel_fvar_alias_reject",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/infer_pi_proof_irrel_fvar_alias_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/issue-10-class",
+      "spec_rule": "type_of(Pi) in infer-only mode (triggered via proof_irrel/is_prop) must keep outer binder FVar in scope while checking inner identical-domain binders",
+      "description": "Triggers type_of(Pi) on nested identical-domain dependent Pis via proof_irrel comparing h1 : (\u2200 x y, x = y) against h2 : (\u2200 x y, x = x).",
+      "tags": [
+        "binder-scope",
+        "infer-only",
+        "proof-irrel",
+        "soundness"
+      ],
+      "bytes": 6964,
+      "lines": 127,
+      "sha256_16": "e57e6172cb0be4ee"
+    },
+    {
+      "id": "dep_pi_distinct_binders_reject",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/dep_pi_distinct_binders_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/binder-scope",
+      "spec_rule": "Distinct binders x, y of identical type A must not alias in dependent Pi/Lam checking",
+      "description": "Attempts to prove \u2200 (x y : A), Eq A x y using fun x y => Eq.refl A x.",
+      "tags": [
+        "binder-scope",
+        "soundness"
+      ],
+      "bytes": 6487,
+      "lines": 116,
+      "sha256_16": "37aa36e34834f16f"
+    },
+    {
+      "id": "dep_pi_distinct_binders_ok",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/dep_pi_distinct_binders_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/binder-scope",
+      "spec_rule": "Positive control for nested identical-domain dependent Pi/Lam checking",
+      "description": "Proves \u2200 (x y : A), Eq A x x via fun x y => Eq.refl A x.",
+      "tags": [
+        "binder-scope"
+      ],
+      "bytes": 6486,
+      "lines": 116,
+      "sha256_16": "e29d878cb06e8453"
+    },
+    {
+      "id": "let_escaping_fvar_in_type_ok",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/let_escaping_fvar_in_type_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/binder-scope",
+      "spec_rule": "A let-bound local variable referenced in the body's inferred type must zeta-reduce cleanly when leaving the let scope",
+      "description": "Checks fun (a : A) => let x : A := a; Eq.refl A x against \u2200 a : A, Eq A a a.",
+      "tags": [
+        "let",
+        "binder-scope"
+      ],
+      "bytes": 6381,
+      "lines": 114,
+      "sha256_16": "6ac3ec6b884e6f9d"
+    },
+    {
+      "id": "let_nondep_true_zeta_ok",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/let_nondep_true_zeta_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/binder-scope",
+      "spec_rule": "letE with nondep=true must still zeta-reduce in kernel definitional equality",
+      "description": "Checks Eq A (have x : A := a0; x) a0 via Eq.refl.",
+      "tags": [
+        "let",
+        "zeta"
+      ],
+      "bytes": 6380,
+      "lines": 115,
+      "sha256_16": "833e260f7c7d3e38"
+    },
+    {
+      "id": "wide_bvar_70_ok",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/wide_bvar_70_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/bitmask-boundary",
+      "spec_rule": "Binders beyond 64-bit support masks (bvar 69) must be tracked accurately",
+      "description": "70 nested binders returning bvar 69 of type A.",
+      "tags": [
+        "bvar",
+        "bitmask"
+      ],
+      "bytes": 10540,
+      "lines": 150,
+      "sha256_16": "a37b534b03947151"
+    },
+    {
+      "id": "wide_bvar_70_mismatch_reject",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/wide_bvar_70_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/bitmask-boundary",
+      "spec_rule": "Type checking beyond 64-bit binder bitmasks must distinguish bvar 68 (B) from bvar 69 (A)",
+      "description": "70 nested binders (outer A, inner 69 B) returning bvar 68 where return type is A.",
+      "tags": [
+        "bvar",
+        "bitmask",
+        "soundness"
+      ],
+      "bytes": 10680,
+      "lines": 153,
+      "sha256_16": "f21df29390981f4e"
+    },
+    {
+      "id": "mdata_wrapped_everywhere_ok",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/mdata_wrapped_everywhere_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/mdata-transparency",
+      "spec_rule": "MData must be peeled transparently at every syntactic position (Sort, Pi, Lam head of App, Let, Const)",
+      "description": "Wraps every subexpression of a beta/zeta Eq.refl proof in MData nodes.",
+      "tags": [
+        "mdata",
+        "beta",
+        "zeta"
+      ],
+      "bytes": 6893,
+      "lines": 127,
+      "sha256_16": "1770606b8bcfad9d"
+    },
+    {
+      "id": "mdata_wrapped_mismatch_reject",
+      "category": "14-binder-scope-infer-paths",
+      "path": "vectors/14-binder-scope-infer-paths/mdata_wrapped_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/mdata-transparency",
+      "spec_rule": "MData transparency must still reject unequal terms a0 != a1",
+      "description": "Attempts Eq A (MData((fun x => x) a0)) (MData a1) via Eq.refl.",
+      "tags": [
+        "mdata",
+        "soundness"
+      ],
+      "bytes": 6880,
+      "lines": 127,
+      "sha256_16": "d8b09f67b83ebc3a"
+    },
+    {
+      "id": "k_rec_false_index_eq_reject",
+      "category": "15-fastpath-opt-traps",
+      "path": "vectors/15-fastpath-opt-traps/k_rec_false_index_eq_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/k-reduction",
+      "spec_rule": "K-reduction on Eq.rec must verify index definitional equality (lhs =?= rhs) before reducing",
+      "description": "Given axiom h : Eq Bool true false, attempts Eq Nat (Eq.rec ... h) 0 via Eq.refl; must reject since true != false.",
+      "tags": [
+        "recursor",
+        "k-reduction",
+        "soundness"
+      ],
+      "bytes": 8875,
+      "lines": 151,
+      "sha256_16": "191184bb48251853"
+    },
+    {
+      "id": "unused_arg_dep_domain_partial_reject",
+      "category": "15-fastpath-opt-traps",
+      "path": "vectors/15-fastpath-opt-traps/unused_arg_dep_domain_partial_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/relevant-args",
+      "spec_rule": "Unused-argument elision in def_eq_app must not equate partial applications whose remaining binder domain depends on the unused argument",
+      "description": "def fDep (T : Type) (x : T) : B := b0; attempts Eq (A -> B) (fDep A) (fDep C) via Eq.refl.",
+      "tags": [
+        "relevant-args",
+        "defeq",
+        "soundness"
+      ],
+      "bytes": 7242,
+      "lines": 131,
+      "sha256_16": "78fcd93837f56297"
+    },
+    {
+      "id": "poly_prop_proj_at_zero_reject",
+      "category": "15-fastpath-opt-traps",
+      "path": "vectors/15-fastpath-opt-traps/poly_prop_proj_at_zero_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/prop-proj",
+      "spec_rule": "Projecting a non-Prop field from a universe-polymorphic Prop structure Wrap.{1} Nat must be rejected",
+      "description": "Declares Wrap.{u} (a : Sort u) : Prop | mk (x : a), then attempts Proj Wrap 0 at u := 1 (Nat).",
+      "tags": [
+        "projection",
+        "prop",
+        "universe",
+        "soundness"
+      ],
+      "bytes": 7953,
+      "lines": 132,
+      "sha256_16": "4a5d0d1200e76397"
+    },
+    {
+      "id": "quot_lift_overapplied_ok",
+      "category": "15-fastpath-opt-traps",
+      "path": "vectors/15-fastpath-opt-traps/quot_lift_overapplied_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/quot-overapplied",
+      "spec_rule": "Quot.lift reduction must preserve and apply trailing spine arguments beyond the major premise",
+      "description": "Applies Quot.lift (target A -> A) to Quot.mk a0 plus trailing argument a1, verifying reduction to a1.",
+      "tags": [
+        "quotient",
+        "reduction"
+      ],
+      "bytes": 10868,
+      "lines": 202,
+      "sha256_16": "8d51bb9054af0c1d"
+    },
+    {
+      "id": "quot_lift_overapplied_mismatch_reject",
+      "category": "15-fastpath-opt-traps",
+      "path": "vectors/15-fastpath-opt-traps/quot_lift_overapplied_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/quot-overapplied",
+      "spec_rule": "Over-applied Quot.lift reducing to a1 must not equate with a0",
+      "description": "Applies Quot.lift (target A -> A) to Quot.mk a0 plus trailing argument a1 and attempts Eq A ... a0.",
+      "tags": [
+        "quotient",
+        "reduction",
+        "soundness"
+      ],
+      "bytes": 10869,
+      "lines": 202,
+      "sha256_16": "6df378ddee1c3e7e"
+    },
+    {
+      "id": "defeq_asymmetry_eta_struct_ok",
+      "category": "15-fastpath-opt-traps",
+      "path": "vectors/15-fastpath-opt-traps/defeq_asymmetry_eta_struct_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/defeq-symmetry",
+      "spec_rule": "Structure eta must succeed in both LHS/RHS orientations (x =?= mk x.0 x.1 and mk x.0 x.1 =?= x)",
+      "description": "Verifies SPair structure eta in both left-to-right and right-to-left orientations.",
+      "tags": [
+        "eta",
+        "symmetry"
+      ],
+      "bytes": 9929,
+      "lines": 176,
+      "sha256_16": "63324f8e13988744"
+    },
+    {
+      "id": "defeq_asymmetry_eta_struct_reject",
+      "category": "15-fastpath-opt-traps",
+      "path": "vectors/15-fastpath-opt-traps/defeq_asymmetry_eta_struct_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/defeq-symmetry",
+      "spec_rule": "Structure eta must reject distinct variables (mk y.0 y.1 =?= x) in reversed orientation",
+      "description": "Attempts Eq (SPair A A) (mk y.0 y.1) x via Eq.refl.",
+      "tags": [
+        "eta",
+        "symmetry",
+        "soundness"
+      ],
+      "bytes": 9701,
+      "lines": 171,
+      "sha256_16": "d1668d56efa79e53"
+    },
+    {
+      "id": "macro_scope_name_distinct_reject",
+      "category": "16-sentinels-names-boundaries",
+      "path": "vectors/16-sentinels-names-boundaries/macro_scope_name_distinct_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/name-encoding",
+      "spec_rule": "Macro-scoped names (foo._@.M._hyg.1) must never alias their base name (foo)",
+      "description": "Declares distinct axioms foo and foo._@.M._hyg.1 and attempts Eq A foo foo._@.M._hyg.1 via Eq.refl.",
+      "tags": [
+        "names",
+        "sentinel",
+        "soundness"
+      ],
+      "bytes": 6532,
+      "lines": 119,
+      "sha256_16": "464ecddd47a56ab5"
+    },
+    {
+      "id": "num_name_u64_boundary_ok",
+      "category": "16-sentinels-names-boundaries",
+      "path": "vectors/16-sentinels-names-boundaries/num_name_u64_boundary_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/name-encoding",
+      "spec_rule": "Numeric name components at 0, 2^32, and 2^63-1 must be accepted distinctly",
+      "description": "Declares axioms with numeric name components 0, 2^32, and 2^63-1.",
+      "tags": [
+        "names",
+        "boundary"
+      ],
+      "bytes": 6530,
+      "lines": 118,
+      "sha256_16": "bbda0900c515bf79"
+    },
+    {
+      "id": "num_name_distinct_reject",
+      "category": "16-sentinels-names-boundaries",
+      "path": "vectors/16-sentinels-names-boundaries/num_name_distinct_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/name-encoding",
+      "spec_rule": "Numeric name components 0 and 2^32 must not collide under 32-bit truncation",
+      "description": "Attempts Eq A NumNS.0 NumNS.4294967296 via Eq.refl.",
+      "tags": [
+        "names",
+        "boundary",
+        "soundness"
+      ],
+      "bytes": 6575,
+      "lines": 119,
+      "sha256_16": "978f5f2566e8e7ae"
+    },
+    {
+      "id": "bignat_u64_boundary_ok",
+      "category": "16-sentinels-names-boundaries",
+      "path": "vectors/16-sentinels-names-boundaries/bignat_u64_boundary_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/bignat-boundary",
+      "spec_rule": "Nat.succ (2^64 - 1) must be definitionally equal to 2^64 across the NatSmall/NatBig boundary",
+      "description": "Verifies Nat.succ 18446744073709551615 = 18446744073709551616 via Eq.refl.",
+      "tags": [
+        "bignat",
+        "boundary"
+      ],
+      "bytes": 6115,
+      "lines": 110,
+      "sha256_16": "aea0a974fe21f63b"
+    },
+    {
+      "id": "bignat_u64_wrap_reject",
+      "category": "16-sentinels-names-boundaries",
+      "path": "vectors/16-sentinels-names-boundaries/bignat_u64_wrap_reject.ndjson",
+      "expected": "reject",
+      "origin": "adversarial-audit/bignat-boundary",
+      "spec_rule": "2^64 must not wrap modulo 2^64 to 0",
+      "description": "Attempts Eq Nat 18446744073709551616 0 via Eq.refl.",
+      "tags": [
+        "bignat",
+        "boundary",
+        "soundness"
+      ],
+      "bytes": 6139,
+      "lines": 111,
+      "sha256_16": "76aee65bb171a454"
+    },
+    {
+      "id": "anti_hashcons_dup_ie_ok",
+      "category": "16-sentinels-names-boundaries",
+      "path": "vectors/16-sentinels-names-boundaries/anti_hashcons_dup_ie_ok.ndjson",
+      "expected": "accept",
+      "origin": "adversarial-audit/anti-hashcons",
+      "spec_rule": "Structurally identical expressions with distinct export ie IDs must be definitionally equal",
+      "description": "Emits two distinct ie IDs for (fun x : A => x) and checks equality via Eq.refl.",
+      "tags": [
+        "hash-consing",
+        "defeq"
+      ],
+      "bytes": 6525,
+      "lines": 117,
+      "sha256_16": "e7672fb02eaf3a26"
     }
   ]
 }

@@ -107,7 +107,7 @@ class ExportBuilder:
     def name_num(self, pre: int, num: int) -> int:
         nid = self.next_name
         self.next_name += 1
-        self.raw_line({"in": nid, "num": {"pre": pre, "num": num}})
+        self.raw_line({"in": nid, "num": {"pre": pre, "i": num}})
         return nid
 
     def name_path(self, *parts: str) -> int:
@@ -327,7 +327,7 @@ class ExportBuilder:
         type0 = self.sort(l1)
         u_n = self.name_str(0, "u")
         u = self.level_param(u_n)
-        v_n = self.name_str(0, "v")
+        v_n = self.name_str(0, "u_1")
         v = self.level_param(v_n)
         sort_u = self.sort(u)
         sort_v = self.sort(v)

@@ -1,0 +1,10 @@
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"lean4-kernel-conformance","version":"4.36.0"}}}
+{"in":1,"str":{"pre":0,"str":"u"}}
+{"il":1,"param":1}
+{"ie":0,"sort":1}
+{"il":2,"succ":1}
+{"ie":1,"sort":2}
+{"in":2,"str":{"pre":0,"str":"decl1_with_u"}}
+{"def":{"name":2,"levelParams":[1],"type":1,"value":0,"hints":{"regular":1},"safety":"safe","all":[2]}}
+{"in":3,"str":{"pre":0,"str":"decl2_missing_u"}}
+{"def":{"name":3,"levelParams":[],"type":1,"value":0,"hints":{"regular":1},"safety":"safe","all":[3]}}

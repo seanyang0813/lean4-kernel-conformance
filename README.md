@@ -43,7 +43,7 @@ Every checker is evaluated under the **`lean-kernel-arena` 3-valued exit contrac
 | **3. Systems Hygiene & Determinism** | Identical verdicts across `-j 1`, `-j 2`, `-j 4`; tight-stack (`--stack-mb 4`) torture & `Nat.shiftLeft 1 (2^30)` OOM bomb suite with Peak RSS logging (`wait4`); optional sanitizer/static-analysis hook (`--sanitizer-cmd`). | `scripts/hygiene.py` |
 | **4. Structured Reporting & Assurance Tagging** | Prints a 4-signal pass/fail summary table tagged with Assurance Tier (`Empirical [Fuzz + N-Way]` vs `Refinement-Proved`) and exits non-zero on any regression. | `scripts/verify.sh` |
 
-## 12-Category Spec & Historical Bug Matrix
+## 16-Category Spec & Historical Bug Matrix
 
 All `vectors/<category>/*.ndjson` files are pre-generated and committed alongside `manifest.json` (regenerated deterministically via `python3 scripts/generate.py`), so you do **not** need Lean installed just to run the conformance suite!
 
@@ -61,6 +61,10 @@ All `vectors/<category>/*.ndjson` files are pre-generated and committed alongsid
 | `10` | `10-primitives-bignat` | `Init.Prelude` structural validation (rejects forged empty `Nat` + `natVal`), 100-bit `BigNat` arithmetic & saturating sub, open-child `Nat.add (Nat.mul x 0) 1 == 1` |
 | `11` | `11-open-term-cache-traps` | Open structure eta & open `Nat.add` inside `check_inductive`, universe-polymorphic specialization parametricity (`u=0` vs `u=1`) |
 | `12` | `12-stack-safety-stress` | `2^19` left-nested & `2^17` right-nested `Nat.add` (PGO stack-overflow reproducers!), `2^17` `Nat.succ`, `20k` `Proj` chains, `20k` `Let` telescopes |
+| `13` | `13-cache-state-isolation` | Cross-declaration overlay level-param leaks, swapped `[u, v]`/`[v, u]` cache isolation, `unsafe`->`safe` memo isolation, `opaque` vs `def` shared-body isolation |
+| `14` | `14-binder-scope-infer-paths` | `infer`-only (`type_of(Pi)`) `FVar` aliasing via `proof_irrel`, distinct identical-domain dependent binders, escaping `let` locals, `nondep=true` zeta, `bvar >= 64` bitmask boundary, pervasive `MData` |
+| `15` | `15-fastpath-opt-traps` | K-recursor false index equality (`Eq Bool true false`), unused-arg dependent domain partial apps, polymorphic `Prop` `Proj` at `u=1`, over-applied `Quot.lift`, `eta_struct` LHS/RHS symmetry |
+| `16` | `16-sentinels-names-boundaries` | Macro-scoped names (`_@`/`_hyg`), `u64` numeric name components (`0` vs `2^32` vs `2^63-1`), `2^64-1`/`2^64` BigNat boundary & wraparound, anti-hash-consing duplicate `ie` IDs |
 
 See [`docs/BUG_CATALOG.md`](docs/BUG_CATALOG.md) for detailed root-cause writeups of every historical bug class, and [`docs/VERIFICATION_ARCHITECTURE.md`](docs/VERIFICATION_ARCHITECTURE.md) for the two-tier assurance ladder (`Empirical [Fuzz + N-Way]` -> `Refinement-Proved`, including architectural lessons from `zksecurity/leap`'s Charon/Aeneas/`metalean` proof chain).
 
