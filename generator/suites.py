@@ -1,4 +1,4 @@
-"""Unified registry of all 18 Lean 4 Kernel Conformance & Adversarial Audit categories."""
+"""Unified registry of all 19 Lean 4 Kernel Conformance & Adversarial Audit categories."""
 
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ from .suites_core import (
     cat_05_projections,
     cat_06_inductive_positivity,
 )
+from .suites_cross_mined import cat_19_cross_mined_live_arena_bugs
 
 
 def all_test_cases() -> List[TestCase]:
@@ -54,6 +55,7 @@ def all_test_cases() -> List[TestCase]:
         cat_16_sentinels_names_boundaries,
         cat_17_recursor_and_inductive_forgery,
         cat_18_bad_prelude_and_literals,
+        cat_19_cross_mined_live_arena_bugs,
     ):
         cases.extend(fn())
     seen: set[str] = set()

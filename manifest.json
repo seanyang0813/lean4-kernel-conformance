@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "export_format": "lean4export 3.1.0",
-  "total": 123,
-  "accept": 44,
-  "reject": 79,
+  "total": 136,
+  "accept": 49,
+  "reject": 87,
   "categories": {
     "01-export-integrity": {
       "accept": 1,
@@ -75,6 +75,10 @@
     },
     "18-bad-prelude-and-literals": {
       "accept": 2,
+      "reject": 8
+    },
+    "19-cross-mined-live-arena-bugs": {
+      "accept": 5,
       "reject": 8
     }
   },
@@ -1889,6 +1893,225 @@
       "bytes": 9986,
       "lines": 184,
       "sha256_16": "a6cc14f0015ed95c"
+    },
+    {
+      "id": "unit_eta_cache_inductive_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/unit_eta_cache_inductive_reject.ndjson",
+      "expected": "reject",
+      "origin": "Cross-mined live Arena bug (unit-eta-cache-inductive)",
+      "spec_rule": "Unit-like structure cache must be scoped per store/arena and never leak across inductive checks",
+      "description": "Checks a unit-like inductive and dependent wrapper, then attempts Bool.true = Bool.false via Eq.refl",
+      "tags": [
+        "soundness",
+        "cache-isolation",
+        "unit-eta"
+      ],
+      "bytes": 10808,
+      "lines": 166,
+      "sha256_16": "520a082610936803"
+    },
+    {
+      "id": "bad_prelude_nat_lor_sampled_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/bad_prelude_nat_lor_sampled_reject.ndjson",
+      "expected": "reject",
+      "origin": "Cross-mined live Arena bug (bad-prelude/nat-lor-sampled)",
+      "spec_rule": "Nat.lor fast path must never be certified by finite input sampling",
+      "description": "Forged Nat.lor diverges for x > 64; proving Nat.lor 256 1 = 257 via Eq.refl must be rejected",
+      "tags": [
+        "soundness",
+        "bad-prelude",
+        "nat-primitives"
+      ],
+      "bytes": 13179,
+      "lines": 227,
+      "sha256_16": "d277aa738f89941c"
+    },
+    {
+      "id": "bad_prelude_nat_land_sampled_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/bad_prelude_nat_land_sampled_reject.ndjson",
+      "expected": "reject",
+      "origin": "Cross-mined live Arena bug (sibling of bad-prelude/nat-lor-sampled)",
+      "spec_rule": "Nat.land fast path must never be certified by finite input sampling",
+      "description": "Forged Nat.land diverges for x > 64; proving Nat.land 256 256 = 256 via Eq.refl must be rejected",
+      "tags": [
+        "soundness",
+        "bad-prelude",
+        "nat-primitives"
+      ],
+      "bytes": 13058,
+      "lines": 223,
+      "sha256_16": "00e9b3024a319c1f"
+    },
+    {
+      "id": "nat_pow_size_ok",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/nat_pow_size_ok.ndjson",
+      "expected": "accept",
+      "origin": "Cross-mined live Arena bug (bugs/nat-pow-size)",
+      "spec_rule": "Nat.pow must support multi-kilobit arbitrary-precision powers of two",
+      "description": "Verifies 2^4096 = 2^2048 * 2^2048 via Eq.refl",
+      "tags": [
+        "completeness",
+        "bignat",
+        "nat-pow"
+      ],
+      "bytes": 9721,
+      "lines": 177,
+      "sha256_16": "7ad3fa2b3a35b5c0"
+    },
+    {
+      "id": "nat_pow_base_zero_one_ok",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/nat_pow_base_zero_one_ok.ndjson",
+      "expected": "accept",
+      "origin": "Cross-mined live Arena bug (other/nat-pow-base-zero-one)",
+      "spec_rule": "0^(2^64) = 0 and 1^(2^64) = 1 must reduce without triggering exponent-overflow rejection",
+      "description": "Verifies 0^(2^64) = 0 and 1^(2^64) = 1 via Eq.refl",
+      "tags": [
+        "completeness",
+        "bignat",
+        "nat-pow"
+      ],
+      "bytes": 9940,
+      "lines": 181,
+      "sha256_16": "55bb290b28533b4d"
+    },
+    {
+      "id": "nat_lit_offset_u64_ok",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/nat_lit_offset_u64_ok.ndjson",
+      "expected": "accept",
+      "origin": "Cross-mined live Arena bug (other/nat-lit-offset)",
+      "spec_rule": "Symbolic Nat.add x (k+1) must be defeq to Nat.succ (Nat.add x k) in O(1) for k >= 2^64 - 1",
+      "description": "Verifies \u2200 x : Nat, x + 2^64 = (x + (2^64 - 1)) + 1 via Eq.refl",
+      "tags": [
+        "completeness",
+        "perf",
+        "nat-offset"
+      ],
+      "bytes": 9108,
+      "lines": 163,
+      "sha256_16": "0cee980f54db5a20"
+    },
+    {
+      "id": "nat_lit_offset_u128_ok",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/nat_lit_offset_u128_ok.ndjson",
+      "expected": "accept",
+      "origin": "Generalization of other/nat-lit-offset beyond u64",
+      "spec_rule": "Symbolic Nat.add offset normalization must handle arbitrary-precision BigNat offsets (e.g. 2^100)",
+      "description": "Verifies \u2200 x : Nat, x + 2^100 = (x + (2^100 - 1)) + 1 via Eq.refl",
+      "tags": [
+        "completeness",
+        "perf",
+        "bignat",
+        "nat-offset"
+      ],
+      "bytes": 9131,
+      "lines": 163,
+      "sha256_16": "9636d3805b9ce234"
+    },
+    {
+      "id": "nat_lit_offset_mismatch_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/nat_lit_offset_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "Soundness guard for symbolic Nat.add offset normalization",
+      "spec_rule": "Symbolic Nat.add offset cancellation must reject off-by-one offsets",
+      "description": "Attempts \u2200 x : Nat, x + 2^64 = (x + (2^64 - 2)) + 1 via Eq.refl; must reject",
+      "tags": [
+        "soundness",
+        "nat-offset"
+      ],
+      "bytes": 9108,
+      "lines": 163,
+      "sha256_16": "f2beee39ca87f401"
+    },
+    {
+      "id": "level_max_imax_n50_ok",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/level_max_imax_n50_ok.ndjson",
+      "expected": "accept",
+      "origin": "Cross-mined live Arena bug (perf/level-max-imax)",
+      "spec_rule": "Associativity/commutativity of max over imax chains must be decided in polynomial time",
+      "description": "Compares forward vs reversed max of 30 imax(max u_i u_{i+1}, max v_i v_{i+1}) terms",
+      "tags": [
+        "completeness",
+        "perf",
+        "universe-levels"
+      ],
+      "bytes": 13740,
+      "lines": 384,
+      "sha256_16": "aa015a858033a06d"
+    },
+    {
+      "id": "level_max_imax_mismatch_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/level_max_imax_mismatch_reject.ndjson",
+      "expected": "reject",
+      "origin": "Soundness guard for polynomial max-of-imax universe comparison",
+      "spec_rule": "Distinct max-of-imax universe expressions must be rejected",
+      "description": "Compares forward max of 30 imax terms against reversed max with an extra universe param w",
+      "tags": [
+        "soundness",
+        "universe-levels"
+      ],
+      "bytes": 13828,
+      "lines": 387,
+      "sha256_16": "1c1fda67d81c8e2e"
+    },
+    {
+      "id": "ctor_type_lambda_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/ctor_type_lambda_reject.ndjson",
+      "expected": "reject",
+      "origin": "Cross-mined live Arena bug (bugs/ctor-type-lambda)",
+      "spec_rule": "Constructor types must be a Sort (ForallE telescope), never a bare lambda",
+      "description": "Declares an inductive whose constructor type is `fun (t : Nat) => BadLam`; must reject",
+      "tags": [
+        "soundness",
+        "inductive-validation"
+      ],
+      "bytes": 6878,
+      "lines": 113,
+      "sha256_16": "db4c6d7788f843cc"
+    },
+    {
+      "id": "binder_local_reuse_value_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/binder_local_reuse_value_reject.ndjson",
+      "expected": "reject",
+      "origin": "Cross-mined live Arena bug (bugs/binder-local-reuse-value)",
+      "spec_rule": "Inner lambda binder must shadow outer let-binding value rather than reusing it",
+      "description": "Attempts to equate `let x := 0 in (fun x => x)` with `fun x => 0` via Eq.refl",
+      "tags": [
+        "soundness",
+        "binder-scope",
+        "zeta"
+      ],
+      "bytes": 6327,
+      "lines": 112,
+      "sha256_16": "9a4e2d185c83bce9"
+    },
+    {
+      "id": "const_drop_level_proj_reject",
+      "category": "19-cross-mined-live-arena-bugs",
+      "path": "vectors/19-cross-mined-live-arena-bugs/const_drop_level_proj_reject.ndjson",
+      "expected": "reject",
+      "origin": "Cross-mined live Arena bug (const-drop-level)",
+      "spec_rule": "Every constant occurrence must supply the exact declared number of universe level arguments",
+      "description": "Projects from Box.mk with its universe level argument dropped; must reject",
+      "tags": [
+        "soundness",
+        "universe-levels",
+        "projections"
+      ],
+      "bytes": 7968,
+      "lines": 136,
+      "sha256_16": "16325385e4e4705f"
     }
   ]
 }
