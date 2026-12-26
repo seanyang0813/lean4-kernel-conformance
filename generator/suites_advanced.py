@@ -576,12 +576,13 @@ def cat_08_mutual_nested_inductive() -> List[TestCase]:
         mk_n = b.name_str(ind_n, "mk")
         rec_n = b.name_str(ind_n, "rec")
         ind_c, mk_c = b.cnst(ind_n), b.cnst(mk_n)
-        # Constructor type uses a `let T : Type 0 := Nat in T -> LetBox`
-        mk_ty = b.let_e(a_n, p.type0, p.nat_c, b.forall_e(x_n, bv0, ind_c))
+        # Constructor field type uses a zeta-reducible `let`: `(x : let T := Nat in T) -> LetBox`
+        let_ty = b.let_e(a_n, p.type0, p.nat_c, bv0)
+        mk_ty = b.forall_e(x_n, let_ty, ind_c)
         mot_ty = b.forall_e(x_n, ind_c, sort_u)
-        min_ty = b.forall_e(x_n, p.nat_c, b.app(bv1, b.app(mk_c, bv0)))
+        min_ty = b.forall_e(x_n, let_ty, b.app(bv1, b.app(mk_c, bv0)))
         rec_ty = b.forall_e(m_n, mot_ty, b.forall_e(h_n, min_ty, b.forall_e(x_n, ind_c, b.app(bv2, bv0))))
-        rhs = b.lam(m_n, mot_ty, b.lam(h_n, min_ty, b.lam(x_n, p.nat_c, b.app(bv1, bv0))))
+        rhs = b.lam(m_n, mot_ty, b.lam(h_n, min_ty, b.lam(x_n, let_ty, b.app(bv1, bv0))))
         b.add_inductive(
             types=[{"name": ind_n, "levelParams": [], "type": p.type0, "numParams": 0, "numIndices": 0, "all": [ind_n], "ctors": [mk_n], "numNested": 0, "isRec": False, "isUnsafe": False, "isReflexive": False}],
             ctors=[{"name": mk_n, "levelParams": [], "type": mk_ty, "induct": ind_n, "cidx": 0, "numParams": 0, "numFields": 1}],
@@ -596,7 +597,7 @@ def cat_08_mutual_nested_inductive() -> List[TestCase]:
             "accept",
             "Lean 4 spec",
             "inductive.ctor_let_zeta",
-            "Constructor type containing a zeta-reducible let binding (`let T := Nat in T -> LetBox`) must be accepted.",
+            "Constructor field type containing a zeta-reducible let binding (`(let T := Nat in T) -> LetBox`) must be accepted.",
             t_let_zeta_inside_inductive,
         )
     )
@@ -737,6 +738,7 @@ def cat_10_primitives_bignat() -> List[TestCase]:
             "prim.nat_structural_check",
             "Forging an empty `Nat` inductive and inhabiting it via a `natVal` literal must be rejected!",
             t_forged_nat_lit_reject,
+            tags=("bad-prelude",),
         )
     )
 
@@ -836,37 +838,73 @@ def cat_11_open_term_cache_traps() -> List[TestCase]:
         p = b.emit_eq_and_nat()
         pr = emit_pair_struct(b, p)
         pair_nn = b.apps(pr["ind_c"], [p.nat_c, p.nat_c])
-        x_n, m_n, h_n = b.name_str(0, "x"), b.name_str(0, "motive"), b.name_str(0, "h")
+        x_n, f_n, w_n, m_n, h_n, t_n = (b.name_str(0, s) for s in ("x", "f", "w", "motive", "h", "t"))
         bv0, bv1, bv2, bv3 = (b.bvar(i) for i in range(4))
         u_n = b.name_str(0, "u")
         u = b.level_param(u_n)
         sort_u = b.sort(u)
 
         # axiom Fam : Pair Nat Nat -> Type 0
+        # axiom witness : (x : Pair Nat Nat) -> Fam x -> Type 0
+        # inductive UsesOpenEta (x : Pair Nat Nat) : Type 0
+        # | mk (f : Fam (Pair.mk x.0 x.1)) (w : witness x f) : UsesOpenEta x
+        # Type-checking `witness x f` inside `check_inductive` forces `Pair.mk x.0 x.1 == x` on open `x`,
+        # while keeping the constructor return type syntactically `UsesOpenEta x`!
         fam_n = b.name_str(0, "Fam")
         b.add_axiom(fam_n, [], b.forall_e(x_n, pair_nn, p.type0))
         fam_c = b.cnst(fam_n)
-        # axiom witness : (x : Pair Nat Nat) -> Fam (Pair.mk (x.0) (x.1)) -> Type 0
-        # Inside `inductive UsesEta (x : Pair Nat Nat) : Type 0 | mk : Fam x -> UsesEta (Pair.mk x.0 x.1)`!
-        # Wait: make it even cleaner — param `x : Pair Nat Nat` appears in ctor return type as `UsesEta (Pair.mk x.0 x.1)`!
-        # The kernel MUST prove `Pair.mk x.0 x.1 == x` on the OPEN local `x` inside `check_inductive`!
+        wit_n = b.name_str(0, "witness")
+        b.add_axiom(wit_n, [], b.forall_e(x_n, pair_nn, b.forall_e(f_n, b.app(fam_c, bv0), p.type0)))
+        wit_c = b.cnst(wit_n)
+
         ind_n = b.name_str(0, "UsesOpenEta")
         mk_n = b.name_str(ind_n, "mk")
         rec_n = b.name_str(ind_n, "rec")
         ind_c, mk_c = b.cnst(ind_n), b.cnst(mk_n)
         ind_ty = b.forall_e(x_n, pair_nn, p.type0)
-        eta_x = b.apps(pr["mk_c"], [p.nat_c, p.nat_c, b.proj(pr["ind_n"], 0, bv0), b.proj(pr["ind_n"], 1, bv0)])
-        mk_ty = b.forall_e(x_n, pair_nn, b.app(ind_c, eta_x))
-        mot_ty = b.forall_e(x_n, b.app(ind_c, bv0), sort_u)
-        min_ty = b.app(bv0, b.app(mk_c, bv1))
-        rec_ty = b.forall_e(
-            x_n, pair_nn, b.forall_e(m_n, mot_ty, b.forall_e(h_n, min_ty, b.forall_e(x_n, b.app(ind_c, bv2), b.app(bv2, bv0))))
+
+        def eta_of(v: int) -> int:
+            return b.apps(pr["mk_c"], [p.nat_c, p.nat_c, b.proj(pr["ind_n"], 0, v), b.proj(pr["ind_n"], 1, v)])
+
+        mk_ty = b.forall_e(
+            x_n,
+            pair_nn,
+            b.forall_e(
+                f_n,
+                b.app(fam_c, eta_of(bv0)),
+                b.forall_e(w_n, b.apps(wit_c, [bv1, bv0]), b.app(ind_c, bv2)),
+            ),
         )
-        rhs = b.lam(x_n, pair_nn, b.lam(m_n, mot_ty, b.lam(h_n, min_ty, bv0)))
+        mot_ty = b.forall_e(t_n, b.app(ind_c, bv0), sort_u)
+        min_ty = b.forall_e(
+            f_n,
+            b.app(fam_c, eta_of(bv1)),
+            b.forall_e(w_n, b.apps(wit_c, [bv2, bv0]), b.app(bv2, b.apps(mk_c, [bv3, bv1, bv0]))),
+        )
+        rec_ty = b.forall_e(
+            x_n, pair_nn, b.forall_e(m_n, mot_ty, b.forall_e(h_n, min_ty, b.forall_e(t_n, b.app(ind_c, bv2), b.app(bv2, bv0))))
+        )
+        rhs = b.lam(
+            x_n,
+            pair_nn,
+            b.lam(
+                m_n,
+                mot_ty,
+                b.lam(
+                    h_n,
+                    min_ty,
+                    b.lam(
+                        f_n,
+                        b.app(fam_c, eta_of(bv2)),
+                        b.lam(w_n, b.apps(wit_c, [bv3, bv0]), b.apps(bv2, [bv1, bv0])),
+                    ),
+                ),
+            ),
+        )
         b.add_inductive(
             types=[{"name": ind_n, "levelParams": [], "type": ind_ty, "numParams": 1, "numIndices": 0, "all": [ind_n], "ctors": [mk_n], "numNested": 0, "isRec": False, "isUnsafe": False, "isReflexive": False}],
-            ctors=[{"name": mk_n, "levelParams": [], "type": mk_ty, "induct": ind_n, "cidx": 0, "numParams": 1, "numFields": 0}],
-            recs=[{"name": rec_n, "levelParams": [u_n], "type": rec_ty, "all": [ind_n], "numParams": 1, "numIndices": 0, "numMotives": 1, "numMinors": 1, "rules": [{"ctor": mk_n, "nfields": 0, "rhs": rhs}], "k": False}],
+            ctors=[{"name": mk_n, "levelParams": [], "type": mk_ty, "induct": ind_n, "cidx": 0, "numParams": 1, "numFields": 2}],
+            recs=[{"name": rec_n, "levelParams": [u_n], "type": rec_ty, "all": [ind_n], "numParams": 1, "numIndices": 0, "numMotives": 1, "numMinors": 1, "rules": [{"ctor": mk_n, "nfields": 2, "rhs": rhs}], "k": False}],
         )
         return b.finish()
 
@@ -877,13 +915,13 @@ def cat_11_open_term_cache_traps() -> List[TestCase]:
             "accept",
             "hyperlean PR #495 audit",
             "inductive.open_struct_eta",
-            "Open-term structure eta (`Pair.mk x.0 x.1 == x`) inside inductive constructor parameter matching must succeed.",
+            "Open-term structure eta (`Pair.mk x.0 x.1 == x`) inside inductive constructor field type-checking must succeed.",
             t_open_struct_eta_in_inductive,
         )
     )
 
     def t_open_nat_add_in_inductive() -> str:
-        # `inductive UsesNatAdd (n : Nat) : Type 0 | mk : UsesNatAdd (Nat.add n 0)`
+        # `inductive UsesOpenNatAdd (n : Nat) : Type 0 | mk (f : FamNat (Nat.add n 0)) (w : witnessNat n f) : UsesOpenNatAdd n`
         # Tests that certified `Nat.add` still unfolds symbolically on open `n` inside `check_inductive`!
         b = ExportBuilder()
         p = b.emit_eq_and_nat()
@@ -891,24 +929,60 @@ def cat_11_open_term_cache_traps() -> List[TestCase]:
         u_n = b.name_str(0, "u")
         u = b.level_param(u_n)
         sort_u = b.sort(u)
-        n_n, m_n, h_n, t_n = (b.name_str(0, s) for s in ("n", "motive", "h", "t"))
-        bv0, bv1, bv2 = b.bvar(0), b.bvar(1), b.bvar(2)
+        n_n, f_n, w_n, m_n, h_n, t_n = (b.name_str(0, s) for s in ("n", "f", "w", "motive", "h", "t"))
+        bv0, bv1, bv2, bv3 = (b.bvar(i) for i in range(4))
+
+        fam_n = b.name_str(0, "FamNat")
+        b.add_axiom(fam_n, [], b.forall_e(n_n, p.nat_c, p.type0))
+        fam_c = b.cnst(fam_n)
+        wit_n = b.name_str(0, "witnessNat")
+        b.add_axiom(wit_n, [], b.forall_e(n_n, p.nat_c, b.forall_e(f_n, b.app(fam_c, bv0), p.type0)))
+        wit_c = b.cnst(wit_n)
+
         ind_n = b.name_str(0, "UsesOpenNatAdd")
         mk_n = b.name_str(ind_n, "mk")
         rec_n = b.name_str(ind_n, "rec")
         ind_c, mk_c = b.cnst(ind_n), b.cnst(mk_n)
         ind_ty = b.forall_e(n_n, p.nat_c, p.type0)
-        mk_ty = b.forall_e(n_n, p.nat_c, b.app(ind_c, b.apps(ops.add_c, [bv0, p.nat_zero_c])))
+        mk_ty = b.forall_e(
+            n_n,
+            p.nat_c,
+            b.forall_e(
+                f_n,
+                b.app(fam_c, b.apps(ops.add_c, [bv0, p.nat_zero_c])),
+                b.forall_e(w_n, b.apps(wit_c, [bv1, bv0]), b.app(ind_c, bv2)),
+            ),
+        )
         mot_ty = b.forall_e(t_n, b.app(ind_c, bv0), sort_u)
-        min_ty = b.app(bv0, b.app(mk_c, bv1))
+        min_ty = b.forall_e(
+            f_n,
+            b.app(fam_c, b.apps(ops.add_c, [bv1, p.nat_zero_c])),
+            b.forall_e(w_n, b.apps(wit_c, [bv2, bv0]), b.app(bv2, b.apps(mk_c, [bv3, bv1, bv0]))),
+        )
         rec_ty = b.forall_e(
             n_n, p.nat_c, b.forall_e(m_n, mot_ty, b.forall_e(h_n, min_ty, b.forall_e(t_n, b.app(ind_c, bv2), b.app(bv2, bv0))))
         )
-        rhs = b.lam(n_n, p.nat_c, b.lam(m_n, mot_ty, b.lam(h_n, min_ty, bv0)))
+        rhs = b.lam(
+            n_n,
+            p.nat_c,
+            b.lam(
+                m_n,
+                mot_ty,
+                b.lam(
+                    h_n,
+                    min_ty,
+                    b.lam(
+                        f_n,
+                        b.app(fam_c, b.apps(ops.add_c, [bv2, p.nat_zero_c])),
+                        b.lam(w_n, b.apps(wit_c, [bv3, bv0]), b.apps(bv2, [bv1, bv0])),
+                    ),
+                ),
+            ),
+        )
         b.add_inductive(
             types=[{"name": ind_n, "levelParams": [], "type": ind_ty, "numParams": 1, "numIndices": 0, "all": [ind_n], "ctors": [mk_n], "numNested": 0, "isRec": False, "isUnsafe": False, "isReflexive": False}],
-            ctors=[{"name": mk_n, "levelParams": [], "type": mk_ty, "induct": ind_n, "cidx": 0, "numParams": 1, "numFields": 0}],
-            recs=[{"name": rec_n, "levelParams": [u_n], "type": rec_ty, "all": [ind_n], "numParams": 1, "numIndices": 0, "numMotives": 1, "numMinors": 1, "rules": [{"ctor": mk_n, "nfields": 0, "rhs": rhs}], "k": False}],
+            ctors=[{"name": mk_n, "levelParams": [], "type": mk_ty, "induct": ind_n, "cidx": 0, "numParams": 1, "numFields": 2}],
+            recs=[{"name": rec_n, "levelParams": [u_n], "type": rec_ty, "all": [ind_n], "numParams": 1, "numIndices": 0, "numMotives": 1, "numMinors": 1, "rules": [{"ctor": mk_n, "nfields": 2, "rhs": rhs}], "k": False}],
         )
         return b.finish()
 
@@ -928,7 +1002,7 @@ def cat_11_open_term_cache_traps() -> List[TestCase]:
         # Tests polymorphic compiled-rule / cache specialization across distinct universe levels (u=0 vs u=1)
         b = ExportBuilder()
         p = b.emit_eq_and_nat()
-        u_n, v_n = b.name_str(0, "u"), b.name_str(0, "v")
+        u_n, v_n = b.name_str(0, "u"), b.name_str(0, "u_1")
         u, v = b.level_param(u_n), b.level_param(v_n)
         su = b.level_succ(u)
         type_u, sort_v = b.sort(su), b.sort(v)
@@ -1051,7 +1125,7 @@ def cat_12_stack_safety_stress() -> List[TestCase]:
             "stack.nat_binop_left_524k",
             "2^19 = 524,288-deep left-nested Nat.add (`g 19 0 == 524288`) — catches recursive Nat evaluator OS stack overflow (especially under PGO inlining!).",
             lambda: _emit_deep_nat_add(19, False, False),
-            tags=("stack-stress", "pgo-trap"),
+            tags=("stack-stress", "pgo-trap", "official-slow"),
         )
     )
     cases.append(
@@ -1063,7 +1137,7 @@ def cat_12_stack_safety_stress() -> List[TestCase]:
             "stack.nat_binop_left_524k",
             "2^19 = 524,288-deep left-nested Nat.add mismatch (`g 19 0 == 524287`) forcing full reduction.",
             lambda: _emit_deep_nat_add(19, False, True),
-            tags=("stack-stress", "pgo-trap"),
+            tags=("stack-stress", "pgo-trap", "official-slow"),
         )
     )
     cases.append(

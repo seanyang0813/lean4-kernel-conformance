@@ -355,7 +355,7 @@ def cat_19_cross_mined_live_arena_bugs() -> List[TestCase]:
             spec_rule="0^(2^64) = 0 and 1^(2^64) = 1 must reduce without triggering exponent-overflow rejection",
             description="Verifies 0^(2^64) = 0 and 1^(2^64) = 1 via Eq.refl",
             build=_nat_pow_base_zero_one_ok,
-            tags=("completeness", "bignat", "nat-pow"),
+            tags=("completeness", "bignat", "nat-pow", "lean-4.38"),
         )
     )
 
@@ -408,7 +408,7 @@ def cat_19_cross_mined_live_arena_bugs() -> List[TestCase]:
             spec_rule="Symbolic Nat.add offset cancellation must reject off-by-one offsets",
             description="Attempts ∀ x : Nat, x + 2^64 = (x + (2^64 - 2)) + 1 via Eq.refl; must reject",
             build=lambda: _nat_lit_offset(1 << 64, (1 << 64) - 2, "nat_lit_offset_bad"),
-            tags=("soundness", "nat-offset"),
+            tags=("soundness", "nat-offset", "official-slow"),
         )
     )
 

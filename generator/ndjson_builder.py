@@ -892,11 +892,46 @@ class ExportBuilder:
             ),
         )
         self.add_quot(quot_ind_n, [u_n], ind_ty, "ind")
+
+        # Quot.sound.{u} : {a : Sort u} -> {r : a -> a -> Prop} -> {x y : a} ->
+        #   r x y -> Eq.{u} (Quot.{u} a r) (Quot.mk.{u} a r x) (Quot.mk.{u} a r y)
+        quot_sound_n = self.name_str(quot_n, "sound")
+        eq_u = self.cnst(p.eq_n, [u])
+        sound_ty = self.forall_e(
+            a_n,
+            sort_u,
+            self.forall_e(
+                r_n,
+                rel_ty,
+                self.forall_e(
+                    x_n,
+                    bv1,
+                    self.forall_e(
+                        y_n,
+                        bv2,
+                        self.forall_e(
+                            h_n,
+                            self.apps(bv2, [bv1, bv0]),
+                            self.apps(
+                                eq_u,
+                                [
+                                    self.apps(quot_u, [bv4, bv3]),
+                                    self.apps(quot_mk_u, [bv4, bv3, bv2]),
+                                    self.apps(quot_mk_u, [bv4, bv3, bv1]),
+                                ],
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        )
+        self.add_axiom(quot_sound_n, [u_n], sound_ty)
         return {
             "quot_n": quot_n,
             "quot_mk_n": quot_mk_n,
             "quot_lift_n": quot_lift_n,
             "quot_ind_n": quot_ind_n,
+            "quot_sound_n": quot_sound_n,
         }
 
     def add_eq_check_thm(

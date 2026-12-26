@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "export_format": "lean4export 3.1.0",
   "total": 136,
-  "accept": 49,
-  "reject": 87,
+  "accept": 50,
+  "reject": 86,
   "categories": {
     "01-export-integrity": {
-      "accept": 1,
-      "reject": 9
+      "accept": 2,
+      "reject": 8
     },
     "02-universe-levels": {
       "accept": 4,
@@ -97,13 +97,13 @@
       "sha256_16": "9011399fabb96dca"
     },
     {
-      "id": "anon_decl_name_reject",
+      "id": "anon_decl_name_ok",
       "category": "01-export-integrity",
-      "path": "vectors/01-export-integrity/anon_decl_name_reject.ndjson",
-      "expected": "reject",
-      "origin": "Lean 4 spec",
-      "spec_rule": "env.non_anonymous_decl",
-      "description": "Declaration with anonymous name ID 0 must be rejected.",
+      "path": "vectors/01-export-integrity/anon_decl_name_ok.ndjson",
+      "expected": "accept",
+      "origin": "Lean 4 spec & Arena (other/anonymous-name-def)",
+      "spec_rule": "env.anonymous_decl_allowed",
+      "description": "Name.anonymous (ID 0) is a valid constant name in Lean's kernel and must be accepted.",
       "tags": [],
       "bytes": 5687,
       "lines": 99,
@@ -143,7 +143,9 @@
       "origin": "Lean 4 spec (topological visibility)",
       "spec_rule": "env.backward_only_refs",
       "description": "Referencing a constant declared later in the export stream must be rejected (catches parallel Phase-2 visibility bugs).",
-      "tags": [],
+      "tags": [
+        "export-order-only"
+      ],
       "bytes": 5927,
       "lines": 103,
       "sha256_16": "f7340138e30c7828"
@@ -234,7 +236,9 @@
       "origin": "Lean 4 spec",
       "spec_rule": "level.imax_succ",
       "description": "imax u (succ v) simplifies identically to max u (succ v).",
-      "tags": [],
+      "tags": [
+        "lean-4.38"
+      ],
       "bytes": 6204,
       "lines": 117,
       "sha256_16": "12681ce6ffe61421"
@@ -779,11 +783,11 @@
       "expected": "accept",
       "origin": "Lean 4 spec",
       "spec_rule": "inductive.ctor_let_zeta",
-      "description": "Constructor type containing a zeta-reducible let binding (`let T := Nat in T -> LetBox`) must be accepted.",
+      "description": "Constructor field type containing a zeta-reducible let binding (`(let T := Nat in T) -> LetBox`) must be accepted.",
       "tags": [],
       "bytes": 7135,
       "lines": 117,
-      "sha256_16": "03f83f198374d5ed"
+      "sha256_16": "d3825f676a9719d6"
     },
     {
       "id": "quot_lift_reduction_ok",
@@ -794,9 +798,9 @@
       "spec_rule": "quot.lift_reduction",
       "description": "Quot.lift f h (Quot.mk r a) reduces definitionally to f a.",
       "tags": [],
-      "bytes": 10345,
-      "lines": 192,
-      "sha256_16": "10102bfe3b9ebd65"
+      "bytes": 11159,
+      "lines": 208,
+      "sha256_16": "2c43932f6ab4a164"
     },
     {
       "id": "quot_without_eq_reject",
@@ -832,7 +836,9 @@
       "origin": "Lean 4 spec (anti-cheat / forged prelude)",
       "spec_rule": "prim.nat_structural_check",
       "description": "Forging an empty `Nat` inductive and inhabiting it via a `natVal` literal must be rejected!",
-      "tags": [],
+      "tags": [
+        "bad-prelude"
+      ],
       "bytes": 1247,
       "lines": 21,
       "sha256_16": "5ad67e433f2d18b8"
@@ -883,11 +889,11 @@
       "expected": "accept",
       "origin": "hyperlean PR #495 audit",
       "spec_rule": "inductive.open_struct_eta",
-      "description": "Open-term structure eta (`Pair.mk x.0 x.1 == x`) inside inductive constructor parameter matching must succeed.",
+      "description": "Open-term structure eta (`Pair.mk x.0 x.1 == x`) inside inductive constructor field type-checking must succeed.",
       "tags": [],
-      "bytes": 10326,
-      "lines": 170,
-      "sha256_16": "c71cf645ebc1bf18"
+      "bytes": 11924,
+      "lines": 202,
+      "sha256_16": "7c726f3a38e35eae"
     },
     {
       "id": "open_nat_add_in_inductive_ok",
@@ -898,9 +904,9 @@
       "spec_rule": "inductive.open_nat_unfold",
       "description": "Certified Nat.add must still unfold symbolically on open terms (`Nat.add n 0 == n`) inside inductive validation.",
       "tags": [],
-      "bytes": 10032,
-      "lines": 169,
-      "sha256_16": "341f713b2e81e135"
+      "bytes": 11631,
+      "lines": 202,
+      "sha256_16": "b45d4761bac437dc"
     },
     {
       "id": "poly_derive_parametricity_ok",
@@ -911,9 +917,9 @@
       "spec_rule": "cache.poly_parametricity",
       "description": "Warming a universe-polymorphic projection helper across u=0 and u=1 must preserve level parametricity.",
       "tags": [],
-      "bytes": 27272,
-      "lines": 558,
-      "sha256_16": "fb5a31e16b6c00c9"
+      "bytes": 27190,
+      "lines": 555,
+      "sha256_16": "20d1e291cabf0bb9"
     },
     {
       "id": "poly_derive_mismatch_reject",
@@ -924,9 +930,9 @@
       "spec_rule": "cache.poly_parametricity",
       "description": "Corrupted mismatch after warming universe-polymorphic helper across u=0 and u=1 must still reject.",
       "tags": [],
-      "bytes": 27344,
-      "lines": 560,
-      "sha256_16": "52833e6fc4a8f2ee"
+      "bytes": 27262,
+      "lines": 557,
+      "sha256_16": "e96344ecc86bc818"
     },
     {
       "id": "deep_nat_add_left_2p19_ok",
@@ -938,7 +944,8 @@
       "description": "2^19 = 524,288-deep left-nested Nat.add (`g 19 0 == 524288`) \u2014 catches recursive Nat evaluator OS stack overflow (especially under PGO inlining!).",
       "tags": [
         "stack-stress",
-        "pgo-trap"
+        "pgo-trap",
+        "official-slow"
       ],
       "bytes": 10114,
       "lines": 182,
@@ -954,7 +961,8 @@
       "description": "2^19 = 524,288-deep left-nested Nat.add mismatch (`g 19 0 == 524287`) forcing full reduction.",
       "tags": [
         "stack-stress",
-        "pgo-trap"
+        "pgo-trap",
+        "official-slow"
       ],
       "bytes": 10114,
       "lines": 182,
@@ -1360,9 +1368,9 @@
         "quotient",
         "reduction"
       ],
-      "bytes": 10868,
-      "lines": 202,
-      "sha256_16": "8d51bb9054af0c1d"
+      "bytes": 11682,
+      "lines": 218,
+      "sha256_16": "28b7bb4c484e8094"
     },
     {
       "id": "quot_lift_overapplied_mismatch_reject",
@@ -1377,9 +1385,9 @@
         "reduction",
         "soundness"
       ],
-      "bytes": 10869,
-      "lines": 202,
-      "sha256_16": "6df378ddee1c3e7e"
+      "bytes": 11683,
+      "lines": 218,
+      "sha256_16": "8eb17168c0db037c"
     },
     {
       "id": "defeq_asymmetry_eta_struct_ok",
@@ -1973,7 +1981,8 @@
       "tags": [
         "completeness",
         "bignat",
-        "nat-pow"
+        "nat-pow",
+        "lean-4.38"
       ],
       "bytes": 9940,
       "lines": 181,
@@ -2024,7 +2033,8 @@
       "description": "Attempts \u2200 x : Nat, x + 2^64 = (x + (2^64 - 2)) + 1 via Eq.refl; must reject",
       "tags": [
         "soundness",
-        "nat-offset"
+        "nat-offset",
+        "official-slow"
       ],
       "bytes": 9108,
       "lines": 163,

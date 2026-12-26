@@ -207,9 +207,25 @@ def _find_binary(name: str) -> Optional[str]:
     return None
 
 
-def discover_oracles(custom: Sequence[str] = ()) -> List[OracleSpec]:
+def discover_official_leanchecker() -> Optional[OracleSpec]:
+    """Discover the official Lean 4 `leanchecker --from-export` binary from PATH or ~/.elan/toolchains."""
+    lc = _find_binary("leanchecker")
+    if not lc:
+        return None
+    return OracleSpec("official-leanchecker", "cli", [lc, "--from-export"], verified=False)
+
+
+def discover_oracles(
+    custom: Sequence[str] = (),
+    *,
+    include_official: bool = False,
+) -> List[OracleSpec]:
     """Auto-discover bundled independent & formally verified kernels, plus custom `--oracle name=cmd`."""
     oracles: List[OracleSpec] = []
+    if include_official:
+        official = discover_official_leanchecker()
+        if official:
+            oracles.append(official)
     con_leche = _find_binary("con-leche")
     if con_leche:
         oracles.append(OracleSpec("con-leche", "cli", [con_leche, "--verified"], verified=True))

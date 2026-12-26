@@ -265,12 +265,12 @@ def cat_01_export_integrity() -> List[TestCase]:
 
     cases.append(
         TestCase(
-            "anon_decl_name_reject",
+            "anon_decl_name_ok",
             cat,
-            "reject",
-            "Lean 4 spec",
-            "env.non_anonymous_decl",
-            "Declaration with anonymous name ID 0 must be rejected.",
+            "accept",
+            "Lean 4 spec & Arena (other/anonymous-name-def)",
+            "env.anonymous_decl_allowed",
+            "Name.anonymous (ID 0) is a valid constant name in Lean's kernel and must be accepted.",
             t_anon_decl,
         )
     )
@@ -331,6 +331,7 @@ def cat_01_export_integrity() -> List[TestCase]:
             "env.backward_only_refs",
             "Referencing a constant declared later in the export stream must be rejected (catches parallel Phase-2 visibility bugs).",
             t_forward_ref,
+            tags=("export-order-only",),
         )
     )
 
@@ -508,6 +509,7 @@ def cat_02_universe_levels() -> List[TestCase]:
             "level.imax_succ",
             "imax u (succ v) simplifies identically to max u (succ v).",
             t_imax_succ,
+            tags=("lean-4.38",),
         )
     )
 
